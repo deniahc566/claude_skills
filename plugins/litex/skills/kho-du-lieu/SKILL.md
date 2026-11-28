@@ -15,7 +15,9 @@ có **một** định nghĩa, nằm ở model dbt và danh mục; trang nào cũ
 - LiteX_Data_Flow: `CLAUDE.md` mục kho, `deploy/README.md` mục "Kho dữ liệu" (bảng nào, ai ghi, kiểm tra dữ liệu),
   `kho/models/sources.yml`, `schema.yml` của thư mục model, `kho/tests/generic/kiem_tra.sql`.
 - Chỉ số và chiều: `danh_muc.yml` (bản gốc ở litex-analytics; LiteX_Data_Flow `kho/danh_muc.yml` là bản chép nguyên văn).
-- Có skill dbt (dbt Labs) thì dùng cho cú pháp và cách làm dbt chung.
+- Có skill dbt (dbt Labs) thì dùng cho cú pháp và cách làm dbt chung. Skill đó (và Great Expectations) xem kết quả bằng
+  cách in vài dòng (`dbt show`, `head`): chỉ làm vậy trên model `mart`; ở `raw`, `core` thì kiểm bằng đếm, tổng, giá trị
+  khác nhau của cột mã, không in dòng.
 
 ## Quy tắc của kho
 
