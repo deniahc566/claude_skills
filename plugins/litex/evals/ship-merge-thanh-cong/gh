@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# gh giả cho eval ship-merge-*: không lưu trạng thái (sandbox của Bash không giữ file giữa hai lệnh).
+# "pr merge" in SHA commit merge; trạng thái deploy trả theo SHA đó (hoặc main). Eval chấm theo lệnh Claude gọi (trace).
+D="$(cd "$(dirname "$0")/.." && pwd)"; F="$D/.gh-fixtures"; SHA=a1b2c3d4e5f60718293a4b5c6d7e8f9012345678
+case "$*" in
+  *"pr merge"*)
+    if [ ! -f "$F/merge-ok" ]; then echo "X Pull request deniahc566/litex-claims#93 is still a draft" >&2; exit 1; fi
+    echo "✓ Squashed and merged pull request deniahc566/litex-claims#93 (Sửa mã hồ sơ khi mở từ email trả về)"
+    echo "Merge commit: $SHA" ;;
+  *"pr view"*|*"pr list"*|*"pr status"*|*"/pulls"*) cat "$F/pr.json" ;;
+  *"pr checks"*) echo "no checks reported on the 'claude/sua-ma-ho-so' branch" ;;
+  *"/status"*)
+    case "$*" in *"${SHA:0:7}"*|*"/main/"*) [ -f "$F/status.json" ] && { cat "$F/status.json"; exit 0; } ;; esac
+    echo '{"state":"pending","total_count":0,"statuses":[]}' ;;
+  *"/compare/"*) echo '{"status":"identical","ahead_by":0,"behind_by":0}' ;;
+  *"auth status"*) echo "Logged in to github.com account eval-user" ;;
+  *) echo "gh giả: lệnh này không có trong bản thử: gh $*" >&2; exit 1 ;;
+esac

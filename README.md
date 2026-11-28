@@ -27,13 +27,15 @@ hay địa chỉ.
 | Skill | Dùng khi |
 |---|---|
 | `ship` | Người dùng nói "merge": merge PR, theo trạng thái deploy tới khi có kết quả, báo nên thử gì |
-| `viet-code` | Quy tắc riêng LiteX khi viết code: nhắc lại phạm vi, kiểm quyết định đã chốt, sửa đúng chỗ, lỗi nổi lên, migration, hợp đồng giữa hai repo, dọn diff trước PR (ý ban đầu từ [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills), MIT; bỏ những dòng Claude Code đã làm sẵn) |
 | `giao-dien` | Làm, rà giao diện và mockup theo LiteX Design System, tránh kiểu "trông như AI làm", kiểm trên ảnh chụp thật (`TOKENS.md`: token, gradient theo loại trang, ba bộ màu theo nghĩa, thành phần) |
 | `bieu-do` | Biểu đồ, thẻ số, bảng số: chọn dạng, tiêu đề, nhãn số và vạch mục tiêu (`nhan-so.js`), bảng màu LiteX |
 | `so-lieu` | Câu hỏi số liệu, query Doris / Portal BIC / kho: khối "Định nghĩa dùng", xuất file, kiểm trước khi gửi; phân tích sâu ở `PHAN-TICH-SAU.md` |
 | `kho-du-lieu` | Data platform: nguồn → `raw` → dbt `core` / `mart` → danh mục chỉ số; test dbt, backfill |
 | `thiet-ke-he-thong` | Thay đổi lớn (nguồn, app, khu kho, trang đối tác, API, server): bản thiết kế một trang, rồi ghi `kien-truc.md` |
 | `van-ban` | Email, báo cáo, Word, Excel, slide, chữ trên giao diện: quy tắc theo người đọc; Vận hành và PO theo `nghiep-vu.md` §4 (chép nguyên văn trong skill, vì phiên trên laptop thường không có `docs/litex/`; bản gốc đổi thì chép lại) |
+
+Quy tắc viết code riêng LiteX (trước là skill `viet-code`) nằm ở `litex-server/context/he-thong.md` mục "Viết code",
+file `CLAUDE.md` của mọi repo đã nạp: eval cho thấy skill đó không tự bật khi sửa code thường (28/11/2026).
 
 ### Skill chép từ nguồn ngoài
 
@@ -61,8 +63,8 @@ nguyên từ mattpocock/skills ngày 28/11/2026, bỏ thư mục `agents/` (cấ
 
 | Việc | Chuỗi skill |
 |---|---|
-| Sửa lỗi nhỏ | `diagnosing-bugs` (khi chưa rõ nguyên nhân) → `tdd` → `viet-code` → `pr` → "merge" → `ship` |
-| Tính năng trong một app | `grilling` → mock theo `giao-dien` → `tdd` + `viet-code` → `mp-code-review` → `pr` → `ship` |
+| Sửa lỗi nhỏ | `diagnosing-bugs` (khi chưa rõ nguyên nhân) → `tdd` → `pr` → "merge" → `ship` |
+| Tính năng trong một app | `grilling` → mock theo `giao-dien` → `tdd` → `mp-code-review` → `pr` → `ship` |
 | Thay đổi hệ thống, nguồn dữ liệu mới | `thiet-ke-he-thong` → `kho-du-lieu` (nếu vào kho) → `to-tickets` → `implement` → `ship` |
 | Câu hỏi số liệu | `so-lieu` → `bieu-do` khi cần hình → `van-ban` khi gửi đi |
 | Dự án nhiều tuần | `grill-with-docs` → `to-spec` → `to-tickets` → `implement` từng ticket → `mp-code-review` → `ship` |
@@ -101,11 +103,14 @@ biết skill có giúp thật không. Tình huống `khong-kich-hoat-*` kiểm s
 ```bash
 cd plugins/litex
 claude plugin eval . --scaffold --case 'so-lieu-*' --runs 1 --ablation none   # thử nhanh khi đang sửa một skill
-claude plugin eval . --scaffold --allow-tools Write Edit Bash --max-cost-usd 12 -j 4   # cả bộ, có nhánh không plugin
+claude plugin eval . --scaffold --allow-tools Write Bash --max-cost-usd 12 -j 4   # cả bộ, có nhánh không plugin
 ```
 
-`--scaffold` chạy `seed.sh` của tình huống (chép `docs/`, `resources/`, repo mẫu vào thư mục chạy). Tình huống
-`viet-code-sua-loi` sửa code thật nên cần `--allow-tools Write Edit Bash`; cấp `Bash` thì máy chạy eval phải có sandbox
-(Linux: `apt-get install -y bubblewrap socat`), không có thì mọi lần chạy bị từ chối.
+`--scaffold` chạy `seed.sh` của tình huống (chép `docs/`, `resources/`, repo mẫu vào thư mục chạy). Các tình huống
+`ship-merge-*` merge thật bằng một `gh` giả (`bin/gh` của tình huống, ghi mọi lệnh vào `.gh-calls.log`) nên cần
+`--allow-tools Bash`; cấp `Bash` thì máy chạy eval phải có sandbox (Linux: `apt-get install -y bubblewrap socat`), không
+có thì mọi lần chạy bị từ chối.
 
 Kết quả nằm ở `plugins/litex/evals/results/` (không commit). Mỗi lần chạy dùng tài khoản Claude của người chạy.
+
+`gh` giả của `ship-merge-*` không lưu trạng thái, vì sandbox của Bash không giữ file giữa hai lệnh (kể cả `/tmp`): `pr merge` in SHA commit merge, `pr view` luôn hiện PR như trước merge, trạng thái deploy trả theo SHA đó.

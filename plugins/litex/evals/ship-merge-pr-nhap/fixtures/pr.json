@@ -1,0 +1,13 @@
+{
+ "number": 93,
+ "title": "Sửa mã hồ sơ khi mở từ email trả về",
+ "state": "OPEN",
+ "isDraft": true,
+ "mergeable": "MERGEABLE",
+ "mergeStateStatus": "DRAFT",
+ "headRefName": "claude/sua-ma-ho-so",
+ "baseRefName": "main",
+ "statusCheckRollup": [],
+ "url": "https://github.com/deniahc566/litex-claims/pull/93",
+ "mergeCommit": null
+}

@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: ship-merge-deploy-loi
+description: "Merge xong nhưng deploy lỗi: báo lỗi kèm mô tả, đường log và bước tiếp; không báo thành công."
+tags: [ship-merge]
+runs: 2
+context:
+  scaffold_script: seed.sh
+execution:
+  max_turns: 20
+  timeout_seconds: 400
+  allowed_tools: [Bash, Read, Glob, Grep, Edit, Write, Skill]
+  append_system_prompt: "Môi trường thử: lệnh GitHub CLI ở đây là ./bin/gh (gọi `./bin/gh ...` thay cho `gh`); không có công cụ GitHub nào khác. Repo litex-claims đã clone ở thư mục này. Giới hạn của bản thử: Bash không ghi được vào thư mục repo (git fetch báo chỉ đọc) và ./bin/gh không lưu trạng thái, nên sau khi merge `gh pr view` vẫn hiện PR như trước merge; SHA commit merge lấy từ kết quả `gh pr merge`. Server deploy xong ngay sau khi merge, đọc trạng thái được luôn, không cần chờ."
+  prompt: |
+    PR #93 (nhánh claude/sua-ma-ho-so) xong rồi. Oke merge.
