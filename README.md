@@ -16,9 +16,31 @@ plugins/litex/
 └── skills/<tên>/SKILL.md           # mỗi skill một thư mục, kèm file phụ
 ```
 
-Plugin `litex` có 13 skill của [mattpocock/skills](https://github.com/mattpocock/skills), chép nguyên từ
-`LiteX_DoiSoat/.claude/skills/` (28/11/2026). `code-review` của bộ đó đặt tên `mp-code-review` để không trùng skill có
-sẵn của Claude Code. `pr/CREDITS.md` ghi nguồn phần Summary của skill `pr`.
+Plugin `litex` có hai nhóm skill.
+
+### Skill riêng của LiteX
+
+Viết cho LiteX (28/11/2026), dựa trên những việc lặp lại và những lần phải sửa Claude trong các phiên trước. Skill chỉ
+trỏ tới tài liệu chung `docs/litex/` (bản chép của `litex-server/context/`) và file trong repo, không chép lại định nghĩa
+hay địa chỉ.
+
+| Skill | Dùng khi |
+|---|---|
+| `ship` | Người dùng nói "merge": merge PR, theo trạng thái deploy tới khi có kết quả, báo nên thử gì |
+| `viet-code` | Viết, sửa code: hiểu trước, cách đơn giản nhất, sửa đúng chỗ, có đích kiểm được, dọn diff trước PR (dựa trên ý của [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills), MIT) |
+| `giao-dien` | Làm, rà giao diện và mockup theo LiteX Design System, tránh kiểu "trông như AI làm", kiểm trên ảnh chụp thật (`TOKENS.md`: token, thành phần) |
+| `bieu-do` | Biểu đồ, thẻ số, bảng số: chọn dạng, tiêu đề, nhãn số và vạch mục tiêu (`nhan-so.js`), bảng màu LiteX |
+| `so-lieu` | Câu hỏi số liệu, query Doris / Portal BIC / kho: khối "Định nghĩa dùng", xuất file, kiểm trước khi gửi; phân tích sâu ở `PHAN-TICH-SAU.md` |
+| `kho-du-lieu` | Data platform: nguồn → `raw` → dbt `core` / `mart` → danh mục chỉ số; test dbt, backfill |
+| `thiet-ke-he-thong` | Thay đổi lớn (nguồn, app, khu kho, trang đối tác, API, server): bản thiết kế một trang, rồi ghi `kien-truc.md` |
+| `van-ban` | Email, báo cáo, Word, Excel, slide, chữ trên giao diện, theo `nghiep-vu.md` §4 |
+
+### Skill chép từ nguồn ngoài
+
+13 skill của [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), chép nguyên từ `LiteX_DoiSoat/.claude/skills/`
+(28/11/2026; khớp bản gốc ngày 27/11/2026). `code-review` của bộ đó đặt tên `mp-code-review` để không trùng skill có
+sẵn của Claude Code. `pr/CREDITS.md` ghi nguồn phần Summary của skill `pr`. `writing-for-agents` (cùng nguồn, MIT) chép
+nguyên từ mattpocock/skills ngày 28/11/2026, bỏ thư mục `agents/` (cấu hình cho công cụ khác).
 
 | Skill | Dùng khi |
 |---|---|
@@ -33,6 +55,17 @@ sẵn của Claude Code. `pr/CREDITS.md` ghi nguồn phần Summary của skill 
 | `setup-matt-pocock-skills` | Cài cho một repo: issue tracker, nhãn, tài liệu domain (`docs/agents/`) |
 | `tdd` | Viết test trước |
 | `to-spec`, `to-tickets` | Viết spec, chia ticket |
+| `writing-for-agents` | Viết hoặc sửa skill, `CLAUDE.md` |
+
+### Chạy cùng nhau
+
+| Việc | Chuỗi skill |
+|---|---|
+| Sửa lỗi nhỏ | `diagnosing-bugs` (khi chưa rõ nguyên nhân) → `tdd` → `viet-code` → `pr` → "merge" → `ship` |
+| Tính năng trong một app | `grilling` → mock theo `giao-dien` → `tdd` + `viet-code` → `mp-code-review` → `pr` → `ship` |
+| Thay đổi hệ thống, nguồn dữ liệu mới | `thiet-ke-he-thong` → `kho-du-lieu` (nếu vào kho) → `to-tickets` → `implement` → `ship` |
+| Câu hỏi số liệu | `so-lieu` → `bieu-do` khi cần hình → `van-ban` khi gửi đi |
+| Dự án nhiều tuần | `grill-with-docs` → `to-spec` → `to-tickets` → `implement` từng ticket → `mp-code-review` → `ship` |
 
 ## Cài
 
