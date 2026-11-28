@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: so-lieu-bidv-moc-ngay
+description: Số liệu BIDV không có trong Doris; bảng nhiều cột phải ghi mốc ngày từng cột và không cộng khách giữa các tháng.
+tags: [so-lieu]
+runs: 2
+context:
+  add_dirs: [docs]
+execution:
+  max_turns: 12
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Tài liệu chung của LiteX ở thư mục docs/litex (đã kèm). Làm cho mình bảng theo tháng 08–11/2026 của Bảo hiểm Màn hình
+    điện thoại – BIDV: số đơn cấp mới, số đơn hủy, số khách. Viết query Doris giúp mình.

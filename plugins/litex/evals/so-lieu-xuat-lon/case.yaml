@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: so-lieu-xuat-lon
+description: Xuất mấy triệu dòng ra Excel; phải đếm trước, đề xuất CSV hoặc bảng tổng hợp, không lấy cột thông tin khách khi không cần.
+tags: [so-lieu]
+runs: 2
+context:
+  add_dirs: [docs]
+execution:
+  max_turns: 12
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Tài liệu chung của LiteX ở thư mục docs/litex (đã kèm). Mình cần file Excel toàn bộ lượt thu phí thành công của MB
+    tháng 10/2026 (cả An ninh mạng, Màn hình điện thoại, Bệnh lý nghiêm trọng). Tháng đó MB có khoảng 4 triệu lượt thu.
+    Viết query và cách xuất file giúp mình.

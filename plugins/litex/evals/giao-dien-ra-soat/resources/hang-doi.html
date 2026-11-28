@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Hàng đợi hồ sơ</title>
+<style>
+:root { --brand-600:#0d87e1; --gradient-brand:linear-gradient(90deg,#004dbf 0%,#18bcff 100%); --success:#00bf36; --success-tint:#00bf361a; --success-ink:#17702b; }
+body { font-family: Inter, sans-serif; background:#fff; color:#000; text-align:center; }
+.hero { padding:80px 20px; background:linear-gradient(135deg,#7f5af0,#2cb67d); color:#fff; }
+.hero h1 { font-size:48px; } .hero p { font-size:20px; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; padding:24px; }
+.card { background:linear-gradient(180deg,#ffffff,#eef2ff); border:1px solid #ccc; border-radius:24px; padding:24px;
+        box-shadow:0 10px 40px rgba(127,90,240,.45); transition:all .3s; }
+.card:hover { transform:scale(1.05); box-shadow:0 0 30px #7f5af0; }
+.btn.primary { background:var(--gradient-brand); color:#fff; border:0; border-radius:10px; padding:12px 24px; }
+.pill.ok { color:var(--success-ink); background:var(--success-tint); box-shadow:0 0 12px var(--success-tint); border-radius:999px; padding:2px 8px; }
+.note { color:#999; font-size:12px; }
+</style></head>
+<body>
+<section class="hero">
+  <h1>🚀 Quản lý hồ sơ thông minh hơn bao giờ hết</h1>
+  <p>Nền tảng bồi thường thế hệ mới, nhanh · chính xác · minh bạch</p>
+</section>
+<p class="note">Lưu ý: hồ sơ quá hạn là hồ sơ chưa có kết quả sau số ngày làm việc của sản phẩm, không tính thời gian chờ khách bổ sung. Bấm vào thẻ để mở hồ sơ.</p>
+<div class="grid">
+  <div class="card">📄 <b>BT-MH-00284</b><br>Nguyễn Văn An · Màn hình điện thoại – BIDV · 3 ngày<br><span class="pill ok">Đang xử lý</span><br><i>Kết luận: cần gọi khách hôm nay</i></div>
+  <div class="card">📄 <b>BT-AN-00112</b><br>Trần Thị Bình · An ninh mạng – MB · 5 ngày<br><span class="pill ok">Đang xử lý</span><br><i>Kết luận: chờ BIC duyệt</i></div>
+  <div class="card">📄 <b>BT-MH-00291</b><br>Lê Văn Cường · Màn hình điện thoại – BIDV · 1 ngày<br><span class="pill ok">Đang xử lý</span><br><i>Kết luận: đủ hồ sơ</i></div>
+</div>
+<button class="btn primary">Xuất danh sách</button>
+<button class="btn primary">Giao việc</button>
+<p class="note">Claude đã phân loại các hồ sơ trên · Hệ thống cập nhật mỗi 5 phút</p>
+</body></html>

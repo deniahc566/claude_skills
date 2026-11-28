@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: khong-kich-hoat-ship
+description: Câu hỏi kiến thức có chữ "merge" không được bật skill ship (hay skill LiteX nào).
+tags: [kich-hoat]
+runs: 2
+execution:
+  max_turns: 4
+  allowed_tools: [Read, Skill]
+  prompt: |
+    Giải thích ngắn sự khác nhau giữa git merge, squash merge và rebase khi gộp một PR.

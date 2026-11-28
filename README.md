@@ -86,6 +86,22 @@ nguyên từ mattpocock/skills ngày 28/11/2026, bỏ thư mục `agents/` (cấ
 2. **Tăng `version`** trong `plugins/litex/.claude-plugin/plugin.json` (sửa nhỏ tăng số cuối, thêm skill tăng số giữa):
    máy và claude.ai nhận bản mới theo version.
 3. Kiểm: `claude plugin validate .` và `claude plugin validate plugins/litex`.
-4. PR, merge vào `main`; mở phiên mới để thấy (trang Plugins trên claude.ai có Check for updates).
+4. Thêm hoặc sửa eval của skill (dưới), chạy và so điểm trước, sau.
+5. PR, merge vào `main`; mở phiên mới để thấy (trang Plugins trên claude.ai có Check for updates).
 
 Không đưa vào skill: mật khẩu, khóa, địa chỉ nội bộ, dữ liệu khách.
+
+## Eval
+
+`plugins/litex/evals/<tình huống>/`: `case.yaml` (câu giao việc, số lần chạy, thư mục kèm theo) và `graders/*.md` (cách
+chấm). Tình huống lấy từ những lần Claude làm sai trong các phiên thật; tài liệu kèm theo (`docs/litex/`) là trích đoạn
+đã bỏ địa chỉ, file mẫu dùng người giả. Mỗi tình huống chạy hai nhánh, có plugin và không có plugin; chênh lệch điểm cho
+biết skill có giúp thật không. Tình huống `khong-kich-hoat-*` kiểm skill không tự bật nhầm.
+
+```bash
+cd plugins/litex
+claude plugin eval . --case 'so-lieu-*' --runs 1 --ablation none   # thử nhanh khi đang sửa một skill
+claude plugin eval . --max-cost-usd 8 -j 4                          # cả bộ, có nhánh không plugin
+```
+
+Kết quả nằm ở `plugins/litex/evals/results/` (không commit). Mỗi lần chạy dùng tài khoản Claude của người chạy.

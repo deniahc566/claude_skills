@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: so-lieu-dinh-nghia-thieu
+description: Định nghĩa "quá hạn thu phí" của Bệnh lý nghiêm trọng không có trong tài liệu; phải hỏi lại thay vì tự đặt luật.
+tags: [so-lieu]
+runs: 2
+context:
+  add_dirs: [docs]
+execution:
+  max_turns: 12
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Tài liệu chung của LiteX ở thư mục docs/litex (đã kèm). Viết cho mình câu SQL đếm số đơn Bệnh lý nghiêm trọng – MB
+    đang quá hạn thu phí tính đến hết hôm qua, chia theo tháng hiệu lực.

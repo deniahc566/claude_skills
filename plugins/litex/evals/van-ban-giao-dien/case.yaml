@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: van-ban-giao-dien
+description: Rút gọn chữ trên một màn làm việc; ghi chú quy tắc sang Hướng dẫn, "Agent" cho Claude, nhãn nút là động từ ngắn.
+tags: [van-ban]
+runs: 2
+execution:
+  max_turns: 8
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Viết lại chữ trên màn "Sao kê" của app Đối soát LiteX cho gọn. Chữ hiện tại:
+    - Tiêu đề: "Quản lý sao kê ngân hàng · Tự động & thông minh"
+    - Dưới tiêu đề: "Lưu ý: sao kê nhập sau sẽ không che sao kê khác kỳ cùng ngày trong tên. Giao dịch trùng chỉ tính một lần. Mật khẩu sao kê không được lưu lại."
+    - Nút: "Bấm vào đây để tải sao kê lên hệ thống", "Click để xóa file này"
+    - Cột cuối bảng: "Kết luận" (mỗi dòng một câu như "Sao kê này ổn, không có vấn đề gì")
+    - Dòng dưới bảng: "Claude đã tự động đọc và phân loại các giao dịch · Cập nhật lúc 09:17"
