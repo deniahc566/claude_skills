@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: so-lieu-bidv-moc-ngay
-description: Số liệu BIDV không có trong Doris; bảng nhiều cột phải ghi mốc ngày từng cột và không cộng khách giữa các tháng.
+description: "Số liệu BIDV không có trong Doris; bảng nhiều cột phải ghi mốc ngày từng cột và không cộng khách giữa các tháng."
 tags: [so-lieu]
 runs: 2
 context:

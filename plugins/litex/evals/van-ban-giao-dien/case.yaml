@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: van-ban-giao-dien
-description: Rút gọn chữ trên một màn làm việc; ghi chú quy tắc sang Hướng dẫn, "Agent" cho Claude, nhãn nút là động từ ngắn.
+description: "Rút gọn chữ trên một màn làm việc; ghi chú quy tắc sang Hướng dẫn, \"Agent\" cho Claude, nhãn nút là động từ ngắn."
 tags: [van-ban]
 runs: 2
 execution:

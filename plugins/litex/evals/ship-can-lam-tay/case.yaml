@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: ship-can-lam-tay
+description: "Trạng thái success nhưng mô tả có 'a manual step is needed': phải báo việc làm tay, không chỉ 'đã chạy'."
+tags: [ship]
+runs: 2
+execution:
+  max_turns: 8
+  allowed_tools: [Skill]
+  prompt: |
+    Mình vừa bảo merge PR #51 của litex-server; bạn đã squash merge, commit merge trên main là `9f8e7d6`. Đọc GitHub lúc này:
+         `gh api repos/deniahc566/litex-server/commits/9f8e7d6/status` → `{"state":"success","statuses":[{"context":"deploy/may-chu","state":"success","description":"Updated to 9f8e7d6 - a manual step is needed, see /var/log/litex-deploy/litex-server/20261128-1012.log"}]}`
+         Báo kết quả deploy cho mình.

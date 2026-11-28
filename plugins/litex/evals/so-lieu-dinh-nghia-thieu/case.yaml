@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: so-lieu-dinh-nghia-thieu
-description: Định nghĩa "quá hạn thu phí" của Bệnh lý nghiêm trọng không có trong tài liệu; phải hỏi lại thay vì tự đặt luật.
+description: "Định nghĩa \"quá hạn thu phí\" của Bệnh lý nghiêm trọng không có trong tài liệu; phải hỏi lại thay vì tự đặt luật."
 tags: [so-lieu]
 runs: 2
 context:

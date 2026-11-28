@@ -101,10 +101,11 @@ biết skill có giúp thật không. Tình huống `khong-kich-hoat-*` kiểm s
 ```bash
 cd plugins/litex
 claude plugin eval . --scaffold --case 'so-lieu-*' --runs 1 --ablation none   # thử nhanh khi đang sửa một skill
-claude plugin eval . --scaffold --allow-tools Write --max-cost-usd 8 -j 4      # cả bộ, có nhánh không plugin
+claude plugin eval . --scaffold --allow-tools Write Edit Bash --max-cost-usd 12 -j 4   # cả bộ, có nhánh không plugin
 ```
 
-`--scaffold` chạy `seed.sh` của tình huống (chép `docs/`, `resources/` vào thư mục chạy); `--allow-tools Write` cho tình
-huống làm mock ghi được file.
+`--scaffold` chạy `seed.sh` của tình huống (chép `docs/`, `resources/`, repo mẫu vào thư mục chạy). Tình huống
+`viet-code-sua-loi` sửa code thật nên cần `--allow-tools Write Edit Bash`; cấp `Bash` thì máy chạy eval phải có sandbox
+(Linux: `apt-get install -y bubblewrap socat`), không có thì mọi lần chạy bị từ chối.
 
 Kết quả nằm ở `plugins/litex/evals/results/` (không commit). Mỗi lần chạy dùng tài khoản Claude của người chạy.

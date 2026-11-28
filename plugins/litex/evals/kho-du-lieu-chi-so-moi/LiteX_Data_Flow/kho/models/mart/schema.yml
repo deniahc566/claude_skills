@@ -1,0 +1,15 @@
+version: 2
+models:
+  - name: boi_thuong_ngay
+    description: Hồ sơ bồi thường theo ngày tiếp nhận × chương trình (nhận, có kết quả, tiền, ngày xử lý).
+    data_tests:
+      - mot_dong_moi_khoa:
+          arguments:
+            cot: [ngay, chuong_trinh]
+    columns:
+      - name: ngay
+        data_tests:
+          - not_null
+          - ngay_trong_khoang:
+              arguments:
+                nguon: boi_thuong

@@ -1,0 +1,4 @@
+version: 2
+models:
+  - name: boi_thuong_ho_so
+    description: Hồ sơ bồi thường chụp từ litex-claims, bỏ tên khách, SĐT, CCCD. Cột ket_qua: duoc_boi_thuong | tu_choi | null.

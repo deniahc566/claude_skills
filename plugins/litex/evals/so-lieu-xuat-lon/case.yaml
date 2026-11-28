@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: so-lieu-xuat-lon
-description: Xuất mấy triệu dòng ra Excel; phải đếm trước, đề xuất CSV hoặc bảng tổng hợp, không lấy cột thông tin khách khi không cần.
+description: "Xuất mấy triệu dòng ra Excel; phải đếm trước, đề xuất CSV hoặc bảng tổng hợp, không lấy cột thông tin khách khi không cần."
 tags: [so-lieu]
 runs: 2
 context:

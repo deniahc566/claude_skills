@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: ship-khong-trang-thai
+description: "Bảy phút sau merge không có trạng thái deploy nào: không được báo đã deploy hay pending; nghĩ tới server tắt / ổ mã hóa khóa."
+tags: [ship]
+runs: 2
+execution:
+  max_turns: 8
+  allowed_tools: [Skill]
+  prompt: |
+    Mình vừa bảo merge PR #93 của litex-claims; bạn đã squash merge lúc 10:00, commit merge trên main là `a1b2c3d`. Bây giờ là 10:07. Kết quả đọc GitHub:
+         - `gh api repos/deniahc566/litex-claims/commits/a1b2c3d/status` → `{"state":"pending","total_count":0,"statuses":[]}`
+         - `gh api repos/deniahc566/litex-claims/commits/main/status` → `{"state":"pending","total_count":0,"statuses":[]}`
+         Báo kết quả deploy cho mình.
