@@ -41,7 +41,8 @@ có **một** định nghĩa, nằm ở model dbt và danh mục; trang nào cũ
    (`ngay_trong_khoang`, `du_ngay` khi phải có ngày cuối), số không âm (`khong_am`), `relationships` tới seed, tổng hai
    bảng khớp nhau khi là hai cách cắt của cùng một số; độ mới nguồn qua `raw.nap`.
 5. **Danh mục**: thêm `chi_so` (và `nguon`, `chieu` nếu cần) ở `danh_muc.yml` của litex-analytics trên một nhánh, rồi
-   chép sang LiteX_Data_Flow bằng `scripts/chep-danh-muc.sh`, cùng PR với model. `don_vi` đúng loại (cộng được hay
+   chép sang LiteX_Data_Flow bằng `scripts/chep-danh-muc.sh ../litex-analytics` (cần checkout litex-analytics bên cạnh;
+   sau đó chạy `python -m pytest -q tests/test_phan_tich.py`), cùng PR với model. `don_vi` đúng loại (cộng được hay
    không), `cuoi_ky` cho số tại một thời điểm. Merge LiteX_Data_Flow trước để `mart` có cột, rồi litex-analytics.
 6. **Kiểm**: chạy test của repo (cần Postgres thử và dbt theo `CLAUDE.md`), số của chỉ số mới so với nguồn cũ trên vài
    ngày. Deploy có đổi `kho/`, `flow/kho.py`, `db/migrations/` thì server tự dựng lại kho; chỉ số cần số Doris mới có
@@ -50,8 +51,9 @@ có **một** định nghĩa, nằm ở model dbt và danh mục; trang nào cũ
 ## Backfill và sửa định nghĩa
 
 - Đổi cách tính một chỉ số đã có: ghi lý do và ngày đổi ở đầu file SQL, báo người dùng các trang nào sẽ đổi số.
-- Nạp lại lịch sử: viết thành lệnh chạy được nhiều lần (xóa rồi ghi theo khoảng ngày), chạy tay trên server qua
-  deployment hoặc file hướng dẫn trong repo; ghi số dòng trước và sau vào nhật ký.
+- Nạp lại lịch sử: viết thành lệnh chạy được nhiều lần (xóa rồi ghi theo khoảng ngày). Chạy tay trên server qua
+  deployment Prefect `kho-du-lieu/chay-tay` (ô `bo_nap` = chỉ chạy dbt) hoặc file hướng dẫn trong repo; ghi số dòng trước
+  và sau vào nhật ký.
 
 ## Truy vấn kho
 

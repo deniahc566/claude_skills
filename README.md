@@ -27,13 +27,13 @@ hay địa chỉ.
 | Skill | Dùng khi |
 |---|---|
 | `ship` | Người dùng nói "merge": merge PR, theo trạng thái deploy tới khi có kết quả, báo nên thử gì |
-| `viet-code` | Viết, sửa code: hiểu trước, cách đơn giản nhất, sửa đúng chỗ, có đích kiểm được, dọn diff trước PR (dựa trên ý của [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills), MIT) |
-| `giao-dien` | Làm, rà giao diện và mockup theo LiteX Design System, tránh kiểu "trông như AI làm", kiểm trên ảnh chụp thật (`TOKENS.md`: token, thành phần) |
+| `viet-code` | Quy tắc riêng LiteX khi viết code: nhắc lại phạm vi, kiểm quyết định đã chốt, sửa đúng chỗ, lỗi nổi lên, migration, hợp đồng giữa hai repo, dọn diff trước PR (ý ban đầu từ [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills), MIT; bỏ những dòng Claude Code đã làm sẵn) |
+| `giao-dien` | Làm, rà giao diện và mockup theo LiteX Design System, tránh kiểu "trông như AI làm", kiểm trên ảnh chụp thật (`TOKENS.md`: token, gradient theo loại trang, ba bộ màu theo nghĩa, thành phần) |
 | `bieu-do` | Biểu đồ, thẻ số, bảng số: chọn dạng, tiêu đề, nhãn số và vạch mục tiêu (`nhan-so.js`), bảng màu LiteX |
 | `so-lieu` | Câu hỏi số liệu, query Doris / Portal BIC / kho: khối "Định nghĩa dùng", xuất file, kiểm trước khi gửi; phân tích sâu ở `PHAN-TICH-SAU.md` |
 | `kho-du-lieu` | Data platform: nguồn → `raw` → dbt `core` / `mart` → danh mục chỉ số; test dbt, backfill |
 | `thiet-ke-he-thong` | Thay đổi lớn (nguồn, app, khu kho, trang đối tác, API, server): bản thiết kế một trang, rồi ghi `kien-truc.md` |
-| `van-ban` | Email, báo cáo, Word, Excel, slide, chữ trên giao diện, theo `nghiep-vu.md` §4 |
+| `van-ban` | Email, báo cáo, Word, Excel, slide, chữ trên giao diện: quy tắc theo người đọc; Vận hành và PO theo `nghiep-vu.md` §4 (`QUY-TAC-VAN-HANH.md` là bản chép nguyên văn, chỉ dùng khi repo không có `docs/litex/`) |
 
 ### Skill chép từ nguồn ngoài
 

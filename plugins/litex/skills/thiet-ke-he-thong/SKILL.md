@@ -19,7 +19,8 @@ hoặc ghi "chưa biết" kèm câu hỏi.
 ## 2. Đối chiếu quyết định đã chốt
 
 Liệt kê quyết định nào thay đổi này chạm tới. Trái một quyết định thì nói thẳng: "Trái quyết định <ngày>: <nội dung>. Đề
-nghị mở lại vì <lý do>", và chờ người dùng quyết.
+nghị mở lại vì <lý do>", và chờ người dùng quyết. Thiết kế làm theo một mục "Đề xuất, chưa chốt" thì cũng hỏi trước
+(`kien-truc.md` ghi vậy ở đầu file).
 
 ## 3. Viết bản thiết kế một trang
 
@@ -48,7 +49,12 @@ Thay đổi đưa dữ liệu khách ra ngoài, mở cổng hay trang mới, th�
 
 ## 5. Sau khi người dùng duyệt
 
-- Quyết định ghi vào `context/kien-truc.md` của litex-server, mục "Đã chốt", kèm ngày; repo, cổng, nguồn mới ghi vào
-  `context/he-thong.md` cùng `apps.conf` và README "On the server". PR vào litex-server, rồi chạy sync context.
+- Quyết định chạm nhiều app hoặc cả hệ thống: ghi vào `context/kien-truc.md` của litex-server, mục "Đã chốt", kèm ngày;
+  repo, cổng, nguồn mới ghi vào `context/he-thong.md` cùng `apps.conf` và README "On the server". PR vào litex-server;
+  sync sang các repo app chạy trên laptop (phiên cloud ghi trong PR là sync còn phải chạy).
+- Quyết định chỉ của một app: ADR trong `docs/adr/` của app đó (định dạng của skill `domain-modeling`) hoặc `CLAUDE.md`
+  của app.
+- Phiên không có repo cần ghi: đưa đoạn văn quyết định cho người dùng mang sang phiên có repo đó.
 - Việc làm tay trên server viết thành file hướng dẫn trong repo cho Claude trên server.
-- Chia việc code: skill `to-tickets` khi nhiều phần, không thì làm thẳng theo `viet-code`.
+- Nhiều phần việc: đề nghị người dùng gõ `/litex:to-tickets` để chia ticket (skill đó chỉ người dùng gọi được); ít
+  việc thì làm thẳng theo `viet-code`.

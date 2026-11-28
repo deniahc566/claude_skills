@@ -10,13 +10,16 @@ trên phạm vi nào, và tin được vì đã kiểm.
 
 ## 0. Đọc trước
 
-- `docs/litex/litex-backend/schema.md`: §6 định nghĩa nghiệp vụ → cột, §7 bẫy thường gặp, §5 danh mục mã, §8 còn chưa
-  rõ.
-- `docs/litex/litex-backend/doris-sql.md`: §4 cú pháp, §6 hiệu năng, §7 mẫu query, §9 checklist trước khi viết query.
-- `docs/litex/nghiep-vu.md`: quy tắc thu phí đã kiểm chứng, nguồn ngoài Doris (BIDV lấy ở Portal BIC).
-- Số đã có trong kho (`mart` của LiteX_Data_Flow, danh mục `kho/danh_muc.yml`): dùng cùng định nghĩa đó cho khớp các
-  trang báo cáo.
-- Không có `docs/litex/`: dùng `context/` của litex-server. Không có cả hai: báo thiếu tài liệu trước khi viết query.
+Đọc phần ứng với nguồn của câu hỏi:
+
+| Số lấy từ | Đọc |
+|---|---|
+| Kho (`mart` của LiteX_Data_Flow) | `kho/danh_muc.yml` (`mo_ta` của chỉ số), `schema.yml` của model; dùng đúng định nghĩa đó cho khớp các trang báo cáo |
+| Doris `litex_backend` | `docs/litex/litex-backend/schema.md` §5 danh mục mã, §6 định nghĩa → cột, §7 bẫy, §8 còn chưa rõ; `doris-sql.md` §4 cú pháp, §6 hiệu năng, §7 mẫu, §9 checklist |
+| BIDV | `docs/litex/nghiep-vu.md` §2: BIDV lấy ở Portal BIC, không có trong Doris |
+| Thu phí, tỷ lệ thu | `nghiep-vu.md` §1 (quy tắc đã kiểm chứng, cách so hai giai đoạn) |
+
+Không có `docs/litex/`: dùng `context/` của litex-server. Không có cả hai: báo thiếu tài liệu trước khi viết query.
 
 ## 1. Chốt định nghĩa
 
@@ -47,21 +50,20 @@ trên phạm vi nào, và tin được vì đã kiểm.
 
 ## 3. Xuất file
 
-- Đếm dòng trước. Trên 100 nghìn dòng: CSV hoặc parquet thay cho Excel. Trên 1 triệu dòng: hỏi trước, đề xuất bảng tổng
-  hợp.
+- Đếm dòng trước. Excel chứa tối đa 1.048.576 dòng mỗi sheet và đã chậm từ vài trăm nghìn dòng: trên khoảng 100 nghìn
+  dòng thì đề xuất CSV hoặc parquet; trên 1 triệu dòng thì hỏi người dùng cần dòng chi tiết hay bảng tổng hợp.
 - Đặt file theo quy ước của repo dữ liệu (thư mục xuất, hậu tố ngày). File đang mở trong Excel thì báo người dùng đóng,
   rồi ghi lại đúng tên đó.
 - Script làm ra con số gửi đi được lưu trong repo (git), cạnh các script cùng loại.
 
 ## 4. Kiểm trước khi gửi
 
-Gửi khi đủ cả bốn:
-
-- Tổng khớp giữa các sheet và các bảng; hai con số cùng tên có cùng phạm vi, khác phạm vi thì đặt tên khác.
-- Đã đối chiếu một nguồn khác khi có (báo cáo BIDV hằng ngày, Portal BIC, trang báo cáo LiteX, số đối soát đã chốt);
-  chênh lệch được nêu kèm lý do.
-- Dự báo: đã chạy lại cách tính trên tháng trước và so với số thật.
-- Có skill `data:validate-data` thì đã chạy nó.
+- **Mọi câu trả lời**: tổng khớp giữa các sheet và các bảng; hai con số cùng tên có cùng phạm vi, khác phạm vi thì đặt
+  tên khác.
+- **Khi có nguồn khác cho cùng số** (báo cáo BIDV hằng ngày, Portal BIC, trang báo cáo LiteX, số đối soát đã chốt): đã
+  đối chiếu, chênh lệch nêu kèm lý do.
+- **Dự báo**: đã chạy lại cách tính trên tháng trước và so với số thật.
+- **Phân tích gửi đi, báo cáo**: thêm skill `data:validate-data` nếu có.
 
 ## 5. Trả lời
 
@@ -75,5 +77,6 @@ Câu hỏi "vì sao", phân nhóm, cohort, bất thường, dự báo, kiểm đ
 ## 7. Ghi lại điều mới biết
 
 Định nghĩa người dùng vừa chốt, bẫy mới gặp: đề xuất một dòng cho `nghiep-vu.md` hoặc `schema.md` (bản gốc ở
-`litex-server/context/`), mở PR khi người dùng đồng ý, rồi chạy sync theo `CLAUDE.md` của litex-server. Tài liệu chỉ ghi
-định nghĩa và cách tính, không ghi số liệu khách.
+`litex-server/context/`), mở PR khi người dùng đồng ý. Sync sang các repo app chạy trên laptop theo `CLAUDE.md` của
+litex-server; phiên cloud ghi trong PR là sync còn phải chạy. Tài liệu chỉ ghi định nghĩa và cách tính, không ghi số
+liệu khách.

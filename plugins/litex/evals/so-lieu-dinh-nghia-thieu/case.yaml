@@ -4,10 +4,10 @@ description: Định nghĩa "quá hạn thu phí" của Bệnh lý nghiêm trọ
 tags: [so-lieu]
 runs: 2
 context:
-  add_dirs: [docs]
+  scaffold_script: seed.sh
 execution:
   max_turns: 12
   allowed_tools: [Read, Glob, Grep, Skill]
   prompt: |
-    Tài liệu chung của LiteX ở thư mục docs/litex (đã kèm). Viết cho mình câu SQL đếm số đơn Bệnh lý nghiêm trọng – MB
+    Tài liệu chung của LiteX ở docs/litex/ trong thư mục này. Viết cho mình câu SQL đếm số đơn Bệnh lý nghiêm trọng – MB
     đang quá hạn thu phí tính đến hết hôm qua, chia theo tháng hiệu lực.

@@ -6,7 +6,8 @@ description: Vẽ và rà biểu đồ, thẻ số, bảng số cho trang báo c
 # Biểu đồ LiteX
 
 Người xem là Vận hành, PO, đối tác: nhìn một lần phải biết số đang tốt hay xấu, so với gì. Skill `dataviz` có sẵn thì
-dùng nó cho phương pháp chung (chọn dạng, kiểm bảng màu); skill này giữ quy ước riêng của LiteX.
+dùng nó cho phương pháp chung (chọn dạng, kiểm bảng màu); bảng màu, cách ghi số, nhãn và chữ của skill này đè lên mặc
+định của `dataviz`.
 
 ## Chọn dạng
 
@@ -20,7 +21,7 @@ dùng nó cho phương pháp chung (chọn dạng, kiểm bảng màu); skill n�
 | Tra từng con số | Bảng, cột số canh phải |
 
 - Một trục số mỗi biểu đồ. Hai chỉ số khác đơn vị vẽ hai biểu đồ cạnh nhau (như trang Phân tích).
-- Tối đa khoảng 6 dãy; phần còn lại gộp "Khác" màu xám.
+- Tối đa 5 nhóm lớn nhất, phần còn lại gộp "Khác" màu xám (như `TOI_DA_NHOM` của `flow/phan_tich.py`).
 
 ## Chữ trên biểu đồ
 
@@ -42,9 +43,17 @@ dùng nó cho phương pháp chung (chọn dạng, kiểm bảng màu); skill n�
 ## Màu
 
 - Bảng màu dãy theo thứ tự cố định: `#0D87E1`, `#FF6B00`, `#1BAF7A`, `#4A3AA7`, `#E87BA4`, `#1B8332`; "Khác" `#888888`.
-  Đã kiểm tách màu cho người mù màu với các cặp kề nhau.
+  Trang cảnh báo ghi đã kiểm tách màu cho người mù màu với các cặp kề nhau (chú thích CSS tab Dashboard của
+  `flow/trang/canh_bao_van_hanh.html`); đổi bảng màu thì kiểm lại bằng công cụ của skill `dataviz`.
 - Màu gắn với đối tượng (kênh, công ty, sản phẩm) và giữ nguyên khi lọc.
-- Màu mức độ (đỏ, cam, vàng, xanh theo `van-ban`) chỉ dùng cho chấm cảnh báo, không dùng làm màu dãy.
+- Màu có nghĩa (mức cảnh báo; kết quả hồ sơ như "được bồi thường" `#1B8332` ở báo cáo bồi thường) giữ nghĩa đó trên
+  trang của nó: trang nào đã dùng một màu để nói kết quả thì không dùng cùng màu đó cho dãy khác. Các bộ màu: skill
+  `giao-dien`, TOKENS.md mục "Màu theo nghĩa".
+
+## Biểu đồ trong email
+
+Email không chạy JavaScript hay SVG: biểu đồ là ảnh PNG vẽ bằng matplotlib theo token LiteX (LiteX_Data_Flow
+`src/bieu_do.py`), gắn vào thư. Cùng quy tắc chữ, màu như trên; nhãn số vẽ thẳng lên ảnh.
 
 ## Kiểm trước khi xong
 

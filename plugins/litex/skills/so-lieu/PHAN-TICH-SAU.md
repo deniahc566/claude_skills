@@ -12,7 +12,8 @@ Viết lại thành một câu đo được, kèm quyết định nó phục v�
 
 Liệt kê 3–5 nguyên nhân có thể, rồi kiểm lần lượt, bắt đầu bằng **lỗi dữ liệu**:
 
-1. Dữ liệu: ghi nhận muộn, backfill, phạm vi bảng, kỳ tương lai (schema §7, mục 7–9); trang báo cáo và kho có cùng số không.
+1. Dữ liệu: kỳ tương lai trong bảng phí, phạm vi bảng, backfill, ghi nhận muộn (schema §7, mục 3, 8, 9); trang báo
+   cáo và kho có cùng số không.
 2. Lịch: ngày đến hạn dồn theo đợt cấp mới, cuối tuần, ngày lễ, ngày đối tác chạy thu phí.
 3. Thành phần: kênh hoặc sản phẩm có tỷ trọng thay đổi.
 4. Phía đối tác: lỗi thu phí, đổi luồng, đổi cách gửi file.
@@ -29,9 +30,11 @@ Liệt kê 3–5 nguyên nhân có thể, rồi kiểm lần lượt, bắt đ�
 - Litex_backend không lưu lịch sử trạng thái (schema §7.7): số cohort lũy kế đổi theo lúc chạy. Ghi thời điểm chạy, so
   các cohort ở **cùng tuổi**, lưu bản chụp khi cần so lại sau.
 
-## 5. Bất thường trên chuỗi ngày
+## 5. Bất thường, so hai giai đoạn
 
-- So với cùng thứ trong tuần của 4 tuần trước và với ngày đến hạn tương ứng, trước khi gọi là bất thường.
+- Tỷ lệ thu phí: so theo `nghiep-vu.md` §1 (cùng ngày trong tháng, cùng nhóm khách: kỳ k tháng này với kỳ k−1 tháng
+  trước; đối chứng là cùng phép so một tháng trước đó).
+- Chuỗi ngày khác (cấp mới, hủy, cuộc gọi): so với cùng thứ trong tuần của 4 tuần trước, trước khi gọi là bất thường.
 - Ngưỡng nêu thành số ("thấp hơn mức thấp nhất của 4 tuần trước cùng thứ"); một điểm lệch trong ngày có đợt thu lớn là
   bình thường.
 - Chỉ số cảnh báo đã có ở bước cảnh báo và kho: dùng đúng định nghĩa đó.
@@ -40,7 +43,8 @@ Liệt kê 3–5 nguyên nhân có thể, rồi kiểm lần lượt, bắt đ�
 
 - Bắt đầu bằng nhóm có nghĩa nghiệp vụ: sản phẩm, kênh, số kỳ đã thu, đã hủy hay chưa, có hồ sơ bồi thường hay không.
 - Thuật toán phân cụm chỉ khi nhóm nghiệp vụ chưa đủ; đặc trưng là chỉ số tổng hợp, không có PII.
-- Kết quả là bảng mô tả từng nhóm (số khách, đặc điểm, tỷ lệ), không phải danh sách khách. Nhóm dưới 10 khách thì gộp.
+- Kết quả là bảng mô tả từng nhóm (số khách, đặc điểm, tỷ lệ), không phải danh sách khách. Nhóm quá nhỏ để nhận ra
+  từng người (mặc định dưới 10 khách, người dùng đổi được) thì gộp.
 
 ## 7. Dự báo
 
