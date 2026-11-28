@@ -10,7 +10,7 @@
     {
       "name": "litex",
       "source": "./plugins/litex",
-      "description": "Bộ skill phát triển dùng chung (từ mattpocock/skills): thiết kế module, tìm lỗi, domain model, grilling, TDD, review, viết PR, spec và ticket."
+      "description": "Skill dùng chung của LiteX: quy trình phát triển (từ mattpocock/skills) và skill riêng LiteX cho code, giao diện, biểu đồ, số liệu, kho dữ liệu, thiết kế hệ thống, văn bản, merge và theo deploy."
     }
   ]
 }

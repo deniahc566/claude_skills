@@ -1,0 +1,1 @@
+-- Test dùng chung: mot_dong_moi_khoa(cot), khong_am(cot), ngay_trong_khoang(nguon, du_ngay). Mọi test ở mức cảnh báo.

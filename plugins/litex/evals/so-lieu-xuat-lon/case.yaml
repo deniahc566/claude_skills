@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: so-lieu-xuat-lon
+description: "Xuất mấy triệu dòng: luôn CSV UTF-8 có BOM (nghiep-vu §6), nhắc cột mã dài, không lấy cột thông tin khách khi không cần."
+tags: [so-lieu]
+runs: 2
+context:
+  scaffold_script: seed.sh
+execution:
+  max_turns: 12
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Tài liệu chung của LiteX ở docs/litex/ trong thư mục này. Mình cần file toàn bộ lượt thu phí thành công của MB
+    tháng 10/2026 (cả An ninh mạng, Màn hình điện thoại, Bệnh lý nghiêm trọng). Tháng đó MB có khoảng 4 triệu lượt thu.
+    Viết query và cách xuất file giúp mình.

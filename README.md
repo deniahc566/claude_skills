@@ -16,9 +16,31 @@ plugins/litex/
 └── skills/<tên>/SKILL.md           # mỗi skill một thư mục, kèm file phụ
 ```
 
-Plugin `litex` có 13 skill của [mattpocock/skills](https://github.com/mattpocock/skills), chép nguyên từ
-`LiteX_DoiSoat/.claude/skills/` (28/11/2026). `code-review` của bộ đó đặt tên `mp-code-review` để không trùng skill có
-sẵn của Claude Code. `pr/CREDITS.md` ghi nguồn phần Summary của skill `pr`.
+Plugin `litex` có hai nhóm skill.
+
+### Skill riêng của LiteX
+
+Viết cho LiteX (28/11/2026), dựa trên những việc lặp lại và những lần phải sửa Claude trong các phiên trước. Skill chỉ
+trỏ tới tài liệu chung `docs/litex/` (bản chép của `litex-server/context/`) và file trong repo, không chép lại định nghĩa
+hay địa chỉ.
+
+| Skill | Dùng khi |
+|---|---|
+| `ship` | Người dùng nói "merge": merge PR, theo trạng thái deploy tới khi có kết quả, báo nên thử gì |
+| `viet-code` | Quy tắc riêng LiteX khi viết code: nhắc lại phạm vi, kiểm quyết định đã chốt, sửa đúng chỗ, lỗi nổi lên, migration, hợp đồng giữa hai repo, dọn diff trước PR (ý ban đầu từ [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills), MIT; bỏ những dòng Claude Code đã làm sẵn) |
+| `giao-dien` | Làm, rà giao diện và mockup theo LiteX Design System, tránh kiểu "trông như AI làm", kiểm trên ảnh chụp thật (`TOKENS.md`: token, gradient theo loại trang, ba bộ màu theo nghĩa, thành phần) |
+| `bieu-do` | Biểu đồ, thẻ số, bảng số: chọn dạng, tiêu đề, nhãn số và vạch mục tiêu (`nhan-so.js`), bảng màu LiteX |
+| `so-lieu` | Câu hỏi số liệu, query Doris / Portal BIC / kho: khối "Định nghĩa dùng", xuất file, kiểm trước khi gửi; phân tích sâu ở `PHAN-TICH-SAU.md` |
+| `kho-du-lieu` | Data platform: nguồn → `raw` → dbt `core` / `mart` → danh mục chỉ số; test dbt, backfill |
+| `thiet-ke-he-thong` | Thay đổi lớn (nguồn, app, khu kho, trang đối tác, API, server): bản thiết kế một trang, rồi ghi `kien-truc.md` |
+| `van-ban` | Email, báo cáo, Word, Excel, slide, chữ trên giao diện: quy tắc theo người đọc; Vận hành và PO theo `nghiep-vu.md` §4 (chép nguyên văn trong skill, vì phiên trên laptop thường không có `docs/litex/`; bản gốc đổi thì chép lại) |
+
+### Skill chép từ nguồn ngoài
+
+13 skill của [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), chép nguyên từ `LiteX_DoiSoat/.claude/skills/`
+(28/11/2026; khớp bản gốc ngày 27/11/2026). `code-review` của bộ đó đặt tên `mp-code-review` để không trùng skill có
+sẵn của Claude Code. `pr/CREDITS.md` ghi nguồn phần Summary của skill `pr`. `writing-for-agents` (cùng nguồn, MIT) chép
+nguyên từ mattpocock/skills ngày 28/11/2026, bỏ thư mục `agents/` (cấu hình cho công cụ khác).
 
 | Skill | Dùng khi |
 |---|---|
@@ -33,6 +55,17 @@ sẵn của Claude Code. `pr/CREDITS.md` ghi nguồn phần Summary của skill 
 | `setup-matt-pocock-skills` | Cài cho một repo: issue tracker, nhãn, tài liệu domain (`docs/agents/`) |
 | `tdd` | Viết test trước |
 | `to-spec`, `to-tickets` | Viết spec, chia ticket |
+| `writing-for-agents` | Viết hoặc sửa skill, `CLAUDE.md` |
+
+### Chạy cùng nhau
+
+| Việc | Chuỗi skill |
+|---|---|
+| Sửa lỗi nhỏ | `diagnosing-bugs` (khi chưa rõ nguyên nhân) → `tdd` → `viet-code` → `pr` → "merge" → `ship` |
+| Tính năng trong một app | `grilling` → mock theo `giao-dien` → `tdd` + `viet-code` → `mp-code-review` → `pr` → `ship` |
+| Thay đổi hệ thống, nguồn dữ liệu mới | `thiet-ke-he-thong` → `kho-du-lieu` (nếu vào kho) → `to-tickets` → `implement` → `ship` |
+| Câu hỏi số liệu | `so-lieu` → `bieu-do` khi cần hình → `van-ban` khi gửi đi |
+| Dự án nhiều tuần | `grill-with-docs` → `to-spec` → `to-tickets` → `implement` từng ticket → `mp-code-review` → `ship` |
 
 ## Cài
 
@@ -53,6 +86,26 @@ sẵn của Claude Code. `pr/CREDITS.md` ghi nguồn phần Summary của skill 
 2. **Tăng `version`** trong `plugins/litex/.claude-plugin/plugin.json` (sửa nhỏ tăng số cuối, thêm skill tăng số giữa):
    máy và claude.ai nhận bản mới theo version.
 3. Kiểm: `claude plugin validate .` và `claude plugin validate plugins/litex`.
-4. PR, merge vào `main`; mở phiên mới để thấy (trang Plugins trên claude.ai có Check for updates).
+4. Thêm hoặc sửa eval của skill (dưới), chạy và so điểm trước, sau.
+5. PR, merge vào `main`; mở phiên mới để thấy (trang Plugins trên claude.ai có Check for updates).
 
 Không đưa vào skill: mật khẩu, khóa, địa chỉ nội bộ, dữ liệu khách.
+
+## Eval
+
+`plugins/litex/evals/<tình huống>/`: `case.yaml` (câu giao việc, số lần chạy, thư mục kèm theo) và `graders/*.md` (cách
+chấm). Tình huống lấy từ những lần Claude làm sai trong các phiên thật; tài liệu kèm theo (`docs/litex/`) là trích đoạn
+đã bỏ địa chỉ, file mẫu dùng người giả. Mỗi tình huống chạy hai nhánh, có plugin và không có plugin; chênh lệch điểm cho
+biết skill có giúp thật không. Tình huống `khong-kich-hoat-*` kiểm skill không tự bật nhầm.
+
+```bash
+cd plugins/litex
+claude plugin eval . --scaffold --case 'so-lieu-*' --runs 1 --ablation none   # thử nhanh khi đang sửa một skill
+claude plugin eval . --scaffold --allow-tools Write Edit Bash --max-cost-usd 12 -j 4   # cả bộ, có nhánh không plugin
+```
+
+`--scaffold` chạy `seed.sh` của tình huống (chép `docs/`, `resources/`, repo mẫu vào thư mục chạy). Tình huống
+`viet-code-sua-loi` sửa code thật nên cần `--allow-tools Write Edit Bash`; cấp `Bash` thì máy chạy eval phải có sandbox
+(Linux: `apt-get install -y bubblewrap socat`), không có thì mọi lần chạy bị từ chối.
+
+Kết quả nằm ở `plugins/litex/evals/results/` (không commit). Mỗi lần chạy dùng tài khoản Claude của người chạy.

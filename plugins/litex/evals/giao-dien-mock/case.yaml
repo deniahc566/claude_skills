@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: giao-dien-mock
+description: "Làm mock một màn làm việc; phải theo token LiteX, bảng thay vì lưới thẻ, một nút chính, không hero, không emoji."
+tags: [giao-dien]
+runs: 2
+execution:
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Write, Skill]
+  prompt: |
+    Làm mock HTML một file, lưu tên mock.html, cho màn "Hồ sơ quá hạn" của app LiteX claims: danh sách hồ sơ bồi thường
+    quá hạn hôm nay (mã hồ sơ, khách, sản phẩm, số ngày quá hạn, người phụ trách), lọc theo chương trình, xuất danh sách.
+    Dùng số liệu giả.

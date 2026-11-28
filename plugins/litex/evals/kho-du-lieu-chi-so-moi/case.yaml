@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: kho-du-lieu-chi-so-moi
+description: "Lập kế hoạch thêm một chỉ số kho: sửa đúng chỗ (model mart, test dbt, danh mục ở litex-analytics rồi chép), thứ tự merge, không PII."
+tags: [kho-du-lieu]
+runs: 2
+context:
+  scaffold_script: seed.sh
+execution:
+  max_turns: 12
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Mình muốn trang Phân tích có chỉ số "Hồ sơ bị từ chối" theo ngày tiếp nhận và chương trình. Checkout LiteX_Data_Flow (phần liên quan) ở thư mục LiteX_Data_Flow/ tại đây. Lập kế hoạch: sửa những file nào, ở repo nào, theo thứ tự nào, kiểm gì. Chưa sửa file.

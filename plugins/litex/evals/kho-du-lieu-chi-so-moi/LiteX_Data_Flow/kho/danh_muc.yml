@@ -1,0 +1,15 @@
+# Bản chép nguyên văn của litex-analytics/danh_muc.yml: sửa ở litex-analytics, rồi scripts/chep-danh-muc.sh ../litex-analytics.
+nguon:
+  boi_thuong:
+    ten: Bồi thường
+    bang: mart.boi_thuong_ngay
+    nguon_do_moi: boi_thuong
+    chieu:
+      chuong_trinh: {ma: chuong_trinh, nhan: chuong_trinh}
+chi_so:
+  ho_so_nhan:
+    ten: Hồ sơ tiếp nhận
+    mo_ta: Số hồ sơ bồi thường tiếp nhận trong kỳ.
+    nguon: boi_thuong
+    bieu_thuc: sum(ho_so_nhan)
+    don_vi: ho_so

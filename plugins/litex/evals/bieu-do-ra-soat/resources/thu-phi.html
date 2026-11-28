@@ -1,0 +1,18 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Thu phí</title>
+<script src="chart.umd.js"></script></head><body>
+<h2>Thu phí</h2>
+<canvas id="c"></canvas>
+<script>
+// Tiền thu phí (đồng) và tỷ lệ thu (0..1) theo ngày, 9 sản phẩm, một biểu đồ hai trục
+var ngay = ["20/11","21/11","22/11","23/11","24/11","25/11","26/11"];
+var mau = ["#8e44ad","#e74c3c","#f1c40f","#2ecc71","#3498db","#e67e22","#1abc9c","#34495e","#ff00ff"];
+var sp = ["An ninh mạng – MB","Màn hình điện thoại – MB","Bệnh lý nghiêm trọng – MB","An ninh mạng – VIB","An ninh mạng – VDS",
+          "Màn hình điện thoại – VDS","Tai nạn chuyến đi – VDS","Sức khỏe – Sacombank","An ninh mạng – BIDV"];
+var ds = sp.map(function (t, i) { return { label: t, borderColor: mau[i], yAxisID: "tien",
+  data: [120e6, 98e6, 0, 0, 87e6, 101e6, 95e6].map(function (v) { return v * (1 + i / 10); }) }; });
+ds.push({ label: "Tỷ lệ thu", yAxisID: "ty_le", borderColor: "#000", data: [0.83, 0.81, 0, 0, 0.78, 0.76, 0.79] });
+new Chart(document.getElementById("c"), { type: "line", data: { labels: ngay, datasets: ds },
+  options: { scales: {
+    tien: { position: "left", ticks: { callback: function (v) { return v.toLocaleString("en-US"); } } },
+    ty_le: { position: "right", ticks: { callback: function (v) { return (v * 100).toFixed(1) + "%"; } } } } } });
+</script></body></html>
