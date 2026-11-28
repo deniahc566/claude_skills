@@ -52,6 +52,12 @@ Liệt kê 3–5 nguyên nhân có thể, rồi kiểm lần lượt, bắt đ�
 - Chạy lại trên tháng trước, so với số thật, nêu sai số.
 - Nêu khoảng thấp – cao và giả định, không một con số duy nhất.
 
+## Thư viện cho mô hình
+
+Khi cần mô hình thật (dự báo, phân nhóm, thời gian tới khi hủy, ngày bất thường), dùng các skill trong plugin: `statsmodels`
+(hồi quy, ARIMA, SARIMAX), `scikit-learn` (phân cụm, phân loại), `scikit-survival` (thời gian tới khi hủy, có kiểm duyệt),
+`aeon` (bất thường, phân đoạn chuỗi thời gian). Cách nhanh nhất ở các mục trên vẫn làm trước.
+
 ## 8. Khác biệt có thật không
 
 Cỡ mẫu nhỏ, khoảng dao động rộng: nêu khoảng tin cậy hoặc so với dao động thường ngày. Có skill

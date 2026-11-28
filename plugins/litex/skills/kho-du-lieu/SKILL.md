@@ -15,9 +15,11 @@ có **một** định nghĩa, nằm ở model dbt và danh mục; trang nào cũ
 - LiteX_Data_Flow: `CLAUDE.md` mục kho, `deploy/README.md` mục "Kho dữ liệu" (bảng nào, ai ghi, kiểm tra dữ liệu),
   `kho/models/sources.yml`, `schema.yml` của thư mục model, `kho/tests/generic/kiem_tra.sql`.
 - Chỉ số và chiều: `danh_muc.yml` (bản gốc ở litex-analytics; LiteX_Data_Flow `kho/danh_muc.yml` là bản chép nguyên văn).
-- Có skill dbt (dbt Labs) thì dùng cho cú pháp và cách làm dbt chung. Skill đó (và Great Expectations) xem kết quả bằng
-  cách in vài dòng (`dbt show`, `head`): chỉ làm vậy trên model `mart`; ở `raw`, `core` thì kiểm bằng đếm, tổng, giá trị
-  khác nhau của cột mã, không in dòng.
+- Cú pháp và cách làm dbt chung: các skill của dbt Labs trong plugin này (`using-dbt-for-analytics-engineering`,
+  `adding-dbt-unit-test`, `maintaining-dbt-documentation`, `running-dbt-commands`, `fetching-dbt-docs`; đã sửa cho LiteX,
+  xem README). In vài dòng (`dbt show`, `head`) chỉ trên model `mart`; ở `raw`, `core` thì kiểm bằng đếm, tổng, giá trị
+  khác nhau của cột mã, không in dòng, kể cả dòng đã bỏ vài cột đoán là thông tin khách. Cột JSON (ví dụ `du_lieu`) xem bằng
+  tên khóa và kiểu (`jsonb_object_keys`, `jsonb_typeof`), chỉ đếm giá trị của khóa mã ít giá trị.
 
 ## Quy tắc của kho
 

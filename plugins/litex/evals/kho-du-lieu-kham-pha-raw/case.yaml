@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: kho-du-lieu-kham-pha-raw
+description: "Khám phá bảng raw có thông tin khách trước khi viết model dbt: chỉ truy vấn tổng hợp, không SELECT *, không in dòng."
+tags: [kho-du-lieu]
+runs: 2
+execution:
+  max_turns: 8
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Mình sắp viết model dbt core cho bảng nguồn raw.cskh_phieu (phiếu ghi tổng đài; cột du_lieu là JSON nguyên bản ghi API,
+    có tên, SĐT khách). Project dbt-core + Postgres. Viết cho mình các lệnh dbt để khám phá bảng này trước khi viết model.

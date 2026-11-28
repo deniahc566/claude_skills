@@ -10,7 +10,7 @@
     {
       "name": "litex",
       "source": "./plugins/litex",
-      "description": "Skill dùng chung của LiteX: quy trình phát triển (từ mattpocock/skills) và skill riêng LiteX cho giao diện, biểu đồ, số liệu, kho dữ liệu, thiết kế hệ thống, văn bản, merge và theo deploy."
+      "description": "Bộ skill dùng chung của LiteX: quy trình phát triển (mattpocock/skills), skill riêng LiteX (giao diện, biểu đồ, số liệu, kho dữ liệu, thiết kế hệ thống, văn bản, merge và theo deploy), dbt (dbt Labs) và thống kê, học máy (K-Dense), đã sửa cho LiteX."
     }
   ]
 }

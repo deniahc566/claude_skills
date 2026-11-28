@@ -59,6 +59,30 @@ nguyên từ mattpocock/skills ngày 28/11/2026, bỏ thư mục `agents/` (cấ
 | `to-spec`, `to-tickets` | Viết spec, chia ticket |
 | `writing-for-agents` | Viết hoặc sửa skill, `CLAUDE.md` |
 
+### Skill dữ liệu chép từ nguồn ngoài (28/11/2026)
+
+Đọc hết trước khi chép (script, hướng dẫn); mỗi thư mục giữ file giấy phép gốc. Thay đổi so với bản gốc:
+
+- **dbt Labs** [dbt-agent-skills](https://github.com/dbt-labs/dbt-agent-skills) (Apache-2.0, bản 1.6.4, commit `b8facde`):
+  `using-dbt-for-analytics-engineering`, `adding-dbt-unit-test`, `maintaining-dbt-documentation`, `running-dbt-commands`,
+  `fetching-dbt-docs`. Bỏ 7 skill còn lại (dbt Cloud, Semantic Layer, mesh, MCP, di chuyển).
+  - Bỏ `allowed-tools` (tự cho chạy `dbt`, `python3`, `git` không hỏi).
+  - Ghi chú LiteX đầu mỗi skill: dbt-core + Postgres, `raw` / `core` chỉ truy vấn tổng hợp, `dbt show` in dòng chỉ trên
+    `mart`, không dbt Cloud / Fusion / MCP.
+  - `using-dbt-for-analytics-engineering`: bỏ lời đẩy cài MCP, deferral, `dbt clone`, BigQuery; thay chỗ trỏ tới skill mesh
+    và Semantic Layer (không chép); "phải dùng `dbt show`" thành xem dữ liệu bằng truy vấn tổng hợp.
+    `references/discovering-data.md`: bước 2 `SELECT * … --limit 50` thành truy vấn tổng hợp; `data_discovery.md` không ghi
+    giá trị thật.
+  - `adding-dbt-unit-test`: fixture dựng từ kiểu cột và người giả thay cho chép dòng thật; kiểm bảng tồn tại bằng đếm.
+- **K-Dense** [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) (MIT, bản v2.72.0, commit
+  `526ebce`): `statsmodels`, `scikit-learn`, `scikit-survival`, `aeon`. Script chỉ dùng thư viện tính toán, không gọi mạng.
+  - Bỏ khối "Citing Scientific Agent Skills" (bảo chèn bài báo của K-Dense vào báo cáo, code và tải trang arXiv).
+  - Bỏ `allowed-tools` (tự cho chạy Bash không hỏi).
+  - Ghi chú LiteX đầu mỗi skill: dùng môi trường có sẵn, hỏi trước khi cài gói, không tải dataset mẫu, chỉ báo số tổng hợp,
+    gộp nhóm dưới 10 khách. `scikit-survival`: đường dẫn script; `aeon`: bỏ qua ví dụ tải dữ liệu.
+
+Cập nhật bản mới: tải bản gốc, so với thư mục ở đây, áp lại đúng các thay đổi trên.
+
 ### Chạy cùng nhau
 
 | Việc | Chuỗi skill |
@@ -67,6 +91,8 @@ nguyên từ mattpocock/skills ngày 28/11/2026, bỏ thư mục `agents/` (cấ
 | Tính năng trong một app | `grilling` → mock theo `giao-dien` → `tdd` → `mp-code-review` → `pr` → `ship` |
 | Thay đổi hệ thống, nguồn dữ liệu mới | `thiet-ke-he-thong` → `kho-du-lieu` (nếu vào kho) → `to-tickets` → `implement` → `ship` |
 | Câu hỏi số liệu | `so-lieu` → `bieu-do` khi cần hình → `van-ban` khi gửi đi |
+| Mô hình dữ liệu (dự báo, phân nhóm, hủy) | `so-lieu` + `PHAN-TICH-SAU.md` → `statsmodels` / `scikit-learn` / `scikit-survival` / `aeon` |
+| Model dbt trong kho | `kho-du-lieu` → `using-dbt-for-analytics-engineering`, `adding-dbt-unit-test` → `maintaining-dbt-documentation` |
 | Dự án nhiều tuần | `grill-with-docs` → `to-spec` → `to-tickets` → `implement` từng ticket → `mp-code-review` → `ship` |
 
 ## Cài
