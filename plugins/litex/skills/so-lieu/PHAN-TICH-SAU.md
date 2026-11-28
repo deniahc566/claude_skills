@@ -43,8 +43,8 @@ Liệt kê 3–5 nguyên nhân có thể, rồi kiểm lần lượt, bắt đ�
 
 - Bắt đầu bằng nhóm có nghĩa nghiệp vụ: sản phẩm, kênh, số kỳ đã thu, đã hủy hay chưa, có hồ sơ bồi thường hay không.
 - Thuật toán phân cụm chỉ khi nhóm nghiệp vụ chưa đủ; đặc trưng là chỉ số tổng hợp, không có PII.
-- Kết quả là bảng mô tả từng nhóm (số khách, đặc điểm, tỷ lệ), không phải danh sách khách. Nhóm quá nhỏ để nhận ra
-  từng người (mặc định dưới 10 khách, người dùng đổi được) thì gộp.
+- Kết quả là bảng mô tả từng nhóm (số khách, đặc điểm, tỷ lệ), không phải danh sách khách. Nhóm dưới 10 khách thì gộp
+  vào nhóm lớn hơn hoặc "Khác" (`nghiep-vu.md` §6).
 
 ## 7. Dự báo
 

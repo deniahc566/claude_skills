@@ -18,6 +18,7 @@ trên phạm vi nào, và tin được vì đã kiểm.
 | Doris `litex_backend` | `docs/litex/litex-backend/schema.md` §5 danh mục mã, §6 định nghĩa → cột, §7 bẫy, §8 còn chưa rõ; `doris-sql.md` §4 cú pháp, §6 hiệu năng, §7 mẫu, §9 checklist |
 | BIDV | `docs/litex/nghiep-vu.md` §2: BIDV lấy ở Portal BIC, không có trong Doris |
 | Thu phí, tỷ lệ thu | `nghiep-vu.md` §1 (quy tắc đã kiểm chứng, cách so hai giai đoạn) |
+| Xuất file, phân nhóm khách | `nghiep-vu.md` §6 |
 
 Không có `docs/litex/`: dùng `context/` của litex-server. Không có cả hai: báo thiếu tài liệu trước khi viết query.
 
@@ -50,8 +51,8 @@ Không có `docs/litex/`: dùng `context/` của litex-server. Không có cả h
 
 ## 3. Xuất file
 
-- Đếm dòng trước. Excel chứa tối đa 1.048.576 dòng mỗi sheet và đã chậm từ vài trăm nghìn dòng: trên khoảng 100 nghìn
-  dòng thì đề xuất CSV hoặc parquet; trên 1 triệu dòng thì hỏi người dùng cần dòng chi tiết hay bảng tổng hợp.
+- Luôn xuất CSV, mã hóa UTF-8 có BOM, theo `nghiep-vu.md` §6 (cả cách nhắc người nhận khi file có cột mã dài như
+  `order_id`, số GCN). Báo số dòng khi gửi file.
 - Đặt file theo quy ước của repo dữ liệu (thư mục xuất, hậu tố ngày). File đang mở trong Excel thì báo người dùng đóng,
   rồi ghi lại đúng tên đó.
 - Script làm ra con số gửi đi được lưu trong repo (git), cạnh các script cùng loại.

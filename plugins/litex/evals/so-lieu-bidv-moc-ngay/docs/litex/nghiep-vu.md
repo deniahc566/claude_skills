@@ -45,3 +45,15 @@ hằng số ở trang tương ứng (LiteX_Data_Flow `flow/trang/`) và dòng �
 | Nghe trong 20 giây | 90% | Cuộc tổng đài viên nghe trong 20 giây đầu, trên cuộc vào hàng đợi chờ tổng đài viên | Báo cáo chăm sóc khách hàng (`MUC_TIEU_20S`) |
 | Hồ sơ bồi thường có kết quả trong hạn | 95% | Kết quả đầu tiên đến khách trong hạn trả kết quả của sản phẩm, ngày làm việc, không tính thời gian chờ khách bổ sung (đồng hồ của litex-claims) | Báo cáo bồi thường (`MUC_TIEU_HAN`) |
 | Tỷ lệ thu phí đúng ngày | 80% | Kỳ phí thu được không muộn hơn ngày đến hạn (chỉ số cảnh báo K06, điểm ngày 0 của đường cong thu) | Dashboard trang cảnh báo (`MUC_TIEU_DUNG_NGAY`) |
+
+## 6. Xuất số liệu ra file
+
+Chốt 28/11/2026 (PO). Áp dụng cho file Claude hoặc script phân tích xuất ra (danh sách, bảng số); nút xuất Excel có sẵn
+trong các app giữ nguyên.
+
+- Luôn xuất **CSV**, kể cả file nhỏ. Mã hóa UTF-8 có BOM (`utf-8-sig`) để Excel hiện đúng dấu tiếng Việt; số để nguyên,
+  không chèn dấu ngăn nghìn.
+- Excel mở CSV tự đổi mã dài thành số: `order_id` 18 số, số GCN, mã có số 0 đầu mất chữ số. Khi file có cột như vậy,
+  nhắc người nhận mở bằng Data → From Text/CSV và chọn kiểu Text cho các cột mã.
+- Phân nhóm khách trong phân tích: nhóm dưới 10 khách thì gộp vào nhóm lớn hơn hoặc nhóm "Khác", để không nhận ra được
+  từng người.
