@@ -26,7 +26,7 @@ ví dụ và demo dùng người giả.
 
 ## Vận hành và PO
 
-Chép nguyên văn `nghiep-vu.md` §4 ngày 28/11/2026 (bản gốc ở `docs/litex/nghiep-vu.md`, nguồn `litex-server/context/`;
+Chép nguyên văn `nghiep-vu.md` §4 ngày 28/11/2026 (gồm quy tắc chữ trên giao diện chốt 26/11/2026) (bản gốc ở `docs/litex/nghiep-vu.md`, nguồn `litex-server/context/`;
 bản gốc khác bản dưới thì theo bản gốc, rồi chép lại). Màu mức độ ứng với token: skill `giao-dien`, TOKENS.md mục "Màu
 theo nghĩa".
 
@@ -42,6 +42,12 @@ theo nghĩa".
   chờ xác nhận; không tô xám.
 - Tên sản phẩm luôn theo `schema.md` §5.2, dạng "<tên> – <kênh>"; không dùng tên thương mại của kênh.
 
+Chữ trên giao diện các app LiteX (chốt 26/11/2026, PO, khi rà giao diện litex-claims):
+
+- Ai làm việc gì: "Agent" khi là Claude, "Hệ thống" khi là code tự chạy, tên người khi là người. Không viết "Claude"
+  trên giao diện.
+- Không dùng dấu "·" để tách ý: xuống dòng hoặc dấu phẩy. Màn cũ còn "·" thì sửa khi đụng tới màn đó.
+
 ## Đối tác
 
 - Tiếng Việt trang trọng, viết đủ chữ, không mã bảng, mã cột hay tên nội bộ của LiteX.
@@ -55,9 +61,8 @@ theo nghĩa".
 - Mỗi dòng của bảng chỉ có dữ liệu và trạng thái (chip ngắn); bỏ cột "kết luận" từng dòng. Một câu kết luận cho cả bảng
   khi bảng chưa tự nói ra.
 - Câu lỗi nói chuyện gì xảy ra và làm gì tiếp, không chép dòng dữ liệu vào câu lỗi.
-- PO yêu cầu khi rà giao diện litex-claims (26/11/2026), chưa ghi vào `nghiep-vu.md`: ai làm việc gì thì gọi "Agent" khi
-  là Claude, "Hệ thống" khi là code tự chạy, tên người khi là người; tách ý bằng xuống dòng hoặc dấu phẩy thay cho dấu
-  "·". Màn cũ còn "·" thì sửa khi đụng tới màn đó.
+- Hai quy tắc chốt ngày 26/11/2026 ở cuối §4 (mục "Vận hành và PO" ở trên): "Agent" cho Claude, "Hệ thống" cho code tự
+  chạy; không dùng dấu "·".
 
 ## Word, Excel, slide
 
