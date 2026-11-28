@@ -1,0 +1,16 @@
+{
+  "name": "litex-skills",
+  "owner": {
+    "name": "LiteX"
+  },
+  "metadata": {
+    "description": "Skill dùng chung của LiteX cho Claude Code (cloud, Cowork, terminal)."
+  },
+  "plugins": [
+    {
+      "name": "litex",
+      "source": "./plugins/litex",
+      "description": "Bộ skill phát triển dùng chung (từ mattpocock/skills): thiết kế module, tìm lỗi, domain model, grilling, TDD, review, viết PR, spec và ticket."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "litex",
+  "version": "1.0.0",
+  "description": "Bộ skill phát triển dùng chung của LiteX (từ mattpocock/skills): thiết kế module, tìm lỗi, domain model, grilling, TDD, review, viết PR, spec và ticket.",
+  "author": {
+    "name": "LiteX"
+  }
+}
