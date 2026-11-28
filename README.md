@@ -33,7 +33,7 @@ hay địa chỉ.
 | `so-lieu` | Câu hỏi số liệu, query Doris / Portal BIC / kho: khối "Định nghĩa dùng", xuất file, kiểm trước khi gửi; phân tích sâu ở `PHAN-TICH-SAU.md` |
 | `kho-du-lieu` | Data platform: nguồn → `raw` → dbt `core` / `mart` → danh mục chỉ số; test dbt, backfill |
 | `thiet-ke-he-thong` | Thay đổi lớn (nguồn, app, khu kho, trang đối tác, API, server): bản thiết kế một trang, rồi ghi `kien-truc.md` |
-| `van-ban` | Email, báo cáo, Word, Excel, slide, chữ trên giao diện: quy tắc theo người đọc; Vận hành và PO theo `nghiep-vu.md` §4 (`QUY-TAC-VAN-HANH.md` là bản chép nguyên văn, chỉ dùng khi repo không có `docs/litex/`) |
+| `van-ban` | Email, báo cáo, Word, Excel, slide, chữ trên giao diện: quy tắc theo người đọc; Vận hành và PO theo `nghiep-vu.md` §4 (chép nguyên văn trong skill, vì phiên trên laptop thường không có `docs/litex/`; bản gốc đổi thì chép lại) |
 
 ### Skill chép từ nguồn ngoài
 

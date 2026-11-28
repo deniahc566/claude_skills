@@ -33,7 +33,7 @@ Nhân viên dùng các app này cả ngày để làm việc: màn hình cần r
 
 | Dấu hiệu | Làm thay |
 |---|---|
-| Gradient, quầng sáng khắp nơi | Gradient chỉ ở chỗ Design System cho phép (TOKENS.md, mục "Gradient"); mọi chỗ khác màu đặc |
+| Gradient, quầng sáng khắp nơi | Gradient chỉ ở chỗ Design System cho phép (TOKENS.md, mục "Gradient"); mọi chỗ khác màu đặc. Quầng nhẹ của chip trạng thái (`.pill`) là của Design System, giữ nguyên |
 | Emoji làm icon | Icon SVG nét đơn, cùng bộ của app |
 | Lưới thẻ giống hệt nhau, mọi thứ canh giữa | Bảng hoặc danh sách canh trái, một khối nổi bật |
 | Hero, khẩu hiệu, đoạn giới thiệu trên màn làm việc | Tên trang và nút chính; giải thích sang trang Hướng dẫn |
@@ -43,8 +43,8 @@ Nhân viên dùng các app này cả ngày để làm việc: màn hình cần r
 | `transition: all`, hiệu ứng lặp, nảy | Chuyển động 150–300 ms trên thuộc tính cụ thể, theo `prefers-reduced-motion` |
 | Chú thích dưới bảng, "kết luận" từng dòng | Theo skill `van-ban` |
 
-Có skill `craft` (bộ design-skills trên laptop) thì chạy phần chấm của nó; những chỗ TOKENS.md cho phép gradient, quầng
-nhẹ của chip trạng thái là của Design System, không tính là lỗi.
+Có skill `craft` (bộ design-skills trên laptop) thì chạy phần chấm của nó; những chỗ bảng trên giữ nguyên thì không tính
+là lỗi.
 
 ## Kiểm trước khi xong
 

@@ -68,7 +68,7 @@ Giao diện tối (Đối soát thêm, Design System chưa có): `--surface #162
 | `.lbl` | Nhãn ô nhập 14/17 weight 500 |
 | `.card`, `.metric` | Thẻ viền mảnh bo 20 px; thẻ chỉ số (nhãn 14, số 22) |
 | `.alert` + `.a-ok` `.a-warn` `.a-err` `.a-info` | Thông báo trong trang: nền tint, chấm màu, câu tự nói kết quả |
-| `.pill` + `.ok` `.warn` `.err` `.brand` | Chip trạng thái cao 24 px, chấm 6 px |
+| `.pill` + `.ok` `.warn` `.err` `.brand` | Chip trạng thái cao 24 px, chấm 6 px, nền tint; quầng nhẹ `box-shadow: 0 0 12px <tint>` là của Design System, giữ nguyên |
 | `.tag` | Nhãn trung tính viết hoa 12/18 |
 | `.tbl-wrap`, `table.tbl`, `td.num` | Bảng hàng 36 px, tiêu đề dính nền `--surface-subtle`, hover tint |
 | `.bar` | Thanh tiến trình 4 px |

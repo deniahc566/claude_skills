@@ -16,13 +16,31 @@ Người đọc cần biết chuyện gì xảy ra và làm gì tiếp, đọc m
 
 | Người đọc | Quy tắc |
 |---|---|
-| Vận hành, PO (email, báo cáo, trang cảnh báo, tin Telegram, bảng Excel nội bộ, tài liệu yêu cầu) | `docs/litex/nghiep-vu.md` §4 "Viết cho Vận hành và PO", áp nguyên (không có file đó thì [QUY-TAC-VAN-HANH.md](QUY-TAC-VAN-HANH.md), bản chép); màu mức độ theo token ở skill `giao-dien`, TOKENS.md mục "Màu theo nghĩa" |
+| Vận hành, PO (email, báo cáo, trang cảnh báo, tin Telegram, bảng Excel nội bộ, tài liệu yêu cầu) | Mục "Vận hành và PO" dưới |
 | Đối tác (ngân hàng, nhà bảo hiểm: thư, biên bản, slide, tài liệu) | Mục "Đối tác" dưới |
 | Nhân viên dùng app (nhãn, thông báo, câu lỗi, trang Hướng dẫn) | Mục "Chữ trên giao diện" dưới |
 
 Với mọi người đọc: tên sản phẩm trong số liệu và báo cáo là "<tên> – <kênh>" (`schema.md` §5.2), bảng tên thương mại ở
 `he-thong.md` để hiểu khi khách, đối tác dùng tên đó; thông tin khách (tên, CCCD, SĐT, số tài khoản) chỉ khi văn bản cần,
 ví dụ và demo dùng người giả.
+
+## Vận hành và PO
+
+Chép nguyên văn `nghiep-vu.md` §4 ngày 28/11/2026 (bản gốc ở `docs/litex/nghiep-vu.md`, nguồn `litex-server/context/`;
+bản gốc khác bản dưới thì theo bản gốc, rồi chép lại). Màu mức độ ứng với token: skill `giao-dien`, TOKENS.md mục "Màu
+theo nghĩa".
+
+Áp dụng cho email, báo cáo, tài liệu yêu cầu gửi Vận hành hoặc PO:
+
+- Tiếng Việt thông thường: không viết tắt (KH, SP, HL, BLNT, T-1…), không ký hiệu (▲ ▼ Δ →, "pp"), không thuật ngữ
+  dữ liệu (cohort, baseline, D0, median…), không mã bảng, mã cột, mã quy tắc hay mã cặp như `VDS_4`.
+- So sánh bằng hai con số ("từ 87,4% xuống 83,3%"); mức độ viết bằng chữ; ngắn (mỗi vấn đề nhắc một lần, khoảng 600 chữ
+  ngoài bảng số liệu). Chi tiết kỹ thuật để ở file Excel đính kèm.
+- Không giao việc cho người/nhóm trong thân email, không có mục "câu hỏi cho đối tác"; việc chờ xác nhận ghi ngắn trong ô
+  sản phẩm của bảng.
+- Màu: mỗi màu một nghĩa, có chữ trong ô màu — đỏ đậm = xử lý ngay, đỏ nhạt = cần kiểm tra, vàng = theo dõi, xanh =
+  chờ xác nhận; không tô xám.
+- Tên sản phẩm luôn theo `schema.md` §5.2, dạng "<tên> – <kênh>"; không dùng tên thương mại của kênh.
 
 ## Đối tác
 
@@ -34,7 +52,8 @@ ví dụ và demo dùng người giả.
 
 - Màn làm việc chỉ có nhãn, dữ liệu và việc cần làm. Giải thích, quy tắc, cách làm đặt ở trang Hướng dẫn của app.
 - Nhãn nút là động từ ngắn: "Tải về", "Xóa", "Chốt số".
-- Một câu kết luận cho cả bảng, chỉ khi bảng chưa tự nói ra.
+- Mỗi dòng của bảng chỉ có dữ liệu và trạng thái (chip ngắn); bỏ cột "kết luận" từng dòng. Một câu kết luận cho cả bảng
+  khi bảng chưa tự nói ra.
 - Câu lỗi nói chuyện gì xảy ra và làm gì tiếp, không chép dòng dữ liệu vào câu lỗi.
 - PO yêu cầu khi rà giao diện litex-claims (26/11/2026), chưa ghi vào `nghiep-vu.md`: ai làm việc gì thì gọi "Agent" khi
   là Claude, "Hệ thống" khi là code tự chạy, tên người khi là người; tách ý bằng xuống dòng hoặc dấu phẩy thay cho dấu
