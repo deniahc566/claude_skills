@@ -57,4 +57,4 @@ Thay đổi đưa dữ liệu khách ra ngoài, mở cổng hay trang mới, th�
 - Phiên không có repo cần ghi: đưa đoạn văn quyết định cho người dùng mang sang phiên có repo đó.
 - Việc làm tay trên server viết thành file hướng dẫn trong repo cho Claude trên server.
 - Nhiều phần việc: đề nghị người dùng gõ `/litex:to-tickets` để chia ticket (skill đó chỉ người dùng gọi được); ít
-  việc thì làm thẳng theo `viet-code`.
+  việc thì làm thẳng (quy tắc viết code ở `docs/litex/he-thong.md`, mục "Viết code").
