@@ -1,7 +1,7 @@
 {
   "name": "litex",
-  "version": "1.2.0",
-  "description": "Bộ skill dùng chung của LiteX: quy trình phát triển (từ mattpocock/skills) và skill riêng LiteX cho giao diện, biểu đồ, số liệu, kho dữ liệu, thiết kế hệ thống, văn bản, merge và theo deploy.",
+  "version": "1.3.0",
+  "description": "Bộ skill dùng chung của LiteX: quy trình phát triển (từ mattpocock/skills), chữ trên web (từ wondelai/skills) và skill riêng LiteX cho giao diện, biểu đồ, số liệu, kho dữ liệu, thiết kế hệ thống, văn bản, merge và theo deploy.",
   "author": {
     "name": "LiteX"
   }

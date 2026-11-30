@@ -59,6 +59,16 @@ nguyên từ mattpocock/skills ngày 28/11/2026, bỏ thư mục `agents/` (cấ
 | `to-spec`, `to-tickets` | Viết spec, chia ticket |
 | `writing-for-agents` | Viết hoặc sửa skill, `CLAUDE.md` |
 
+`web-typography` của [wondelai/skills](https://github.com/wondelai/skills) (MIT, bản 1.5.0 trong frontmatter) chép nguyên
+`SKILL.md` và `references/` ngày 30/11/2026, kèm `LICENSE` của nguồn. Giao diện app LiteX vẫn theo `giao-dien`
+(`TOKENS.md`, mục "Chữ": Outfit, Quicksand, cỡ chữ, không dùng weight 600), khác với ví dụ trong skill này; skill dùng
+cho nguyên tắc chung (độ dài dòng, line-height, thang cỡ, nạp font). Skill nhắc `refactoring-ui`, `top-design` cùng
+nguồn, hai skill này không có trong plugin.
+
+| Skill | Dùng khi |
+|---|---|
+| `web-typography` | Chọn, ghép font; cỡ chữ, line-height, độ dài dòng, thang tiêu đề; chữ co theo màn (`clamp()`); nạp web font (`font-display`, subset, variable font) |
+
 ### Chạy cùng nhau
 
 | Việc | Chuỗi skill |
