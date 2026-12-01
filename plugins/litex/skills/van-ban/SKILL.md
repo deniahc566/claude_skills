@@ -1,6 +1,6 @@
 ---
 name: van-ban
-description: Viết chữ cho người LiteX hoặc đối tác đọc: email, báo cáo, tài liệu yêu cầu, file Word, bảng Excel, nội dung slide, tin Telegram, và chữ trên giao diện app (nhãn, thông báo, câu lỗi, hướng dẫn). Dùng khi soạn, sửa, rút gọn hoặc rà những thứ này.
+description: "Viết chữ cho người LiteX hoặc đối tác đọc: email, báo cáo, tài liệu yêu cầu, file Word, bảng Excel, nội dung slide, tin Telegram, và chữ trên giao diện app (nhãn, thông báo, câu lỗi, hướng dẫn). Dùng khi soạn, sửa, rút gọn hoặc rà những thứ này."
 ---
 
 # Văn bản LiteX

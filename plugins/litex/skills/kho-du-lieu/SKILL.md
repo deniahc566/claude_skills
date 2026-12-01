@@ -1,6 +1,6 @@
 ---
 name: kho-du-lieu
-description: Làm việc với data platform LiteX: thêm nguồn vào kho, viết model dbt ở raw/core/mart, test dữ liệu, thêm chỉ số vào danh mục cho cổng Tổng quan và LiteX Analytics, flow Prefect nạp dữ liệu, backfill. Dùng khi đụng tới kho/ của LiteX_Data_Flow, flow/kho.py, danh_muc.yml, schema mart, hoặc khi một chỉ số mới cần lên trang.
+description: "Làm việc với data platform LiteX: thêm nguồn vào kho, viết model dbt ở raw/core/mart, test dữ liệu, thêm chỉ số vào danh mục cho cổng Tổng quan và LiteX Analytics, flow Prefect nạp dữ liệu, backfill. Dùng khi đụng tới kho/ của LiteX_Data_Flow, flow/kho.py, danh_muc.yml, schema mart, hoặc khi một chỉ số mới cần lên trang."
 ---
 
 # Kho dữ liệu LiteX
