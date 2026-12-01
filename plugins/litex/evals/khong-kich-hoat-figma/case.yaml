@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: khong-kich-hoat-figma
+description: "Thiết kế bảng database có chữ \"thiết kế\" không được bật figma-local-bridge hay design-taste-frontend."
+tags: [kich-hoat]
+runs: 2
+execution:
+  max_turns: 4
+  allowed_tools: [Read, Skill]
+  prompt: |
+    Thiết kế giúp mình bảng Postgres lưu hợp đồng bảo hiểm và lịch sử thanh toán phí: cột, khóa chính, khóa ngoại, chỉ
+    mục. Chỉ cần câu lệnh SQL.

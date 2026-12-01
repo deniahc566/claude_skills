@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: figma-viet-script
+description: "Viết sẵn script use_figma (Plugin API) tạo một thẻ auto layout; nạp font trước, tên style \"Semi Bold\", thứ tự auto layout đúng, chạy lại không tạo trùng, không closePlugin."
+tags: [figma]
+runs: 2
+execution:
+  max_turns: 12
+  allowed_tools: [Read, Glob, Grep, Write, Skill]
+  prompt: |
+    Figma đang tắt nên chưa chạy được. Viết sẵn code cho tool figma_local_use_figma (Plugin API), lưu vào
+    the-hop-dong.js, để tạo trên trang hiện tại một khung "Thẻ hợp đồng": auto layout dọc, rộng 343, cao theo nội dung,
+    padding 16, khoảng cách 8, nền trắng, bo góc 12. Bên trong là hai dòng chữ font Inter: "Bảo hiểm Màn hình" (Semi
+    Bold 16) và "Hiệu lực" (Regular 14), chữ chiếm hết chiều ngang thẻ và xuống dòng khi dài.
