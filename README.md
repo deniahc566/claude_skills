@@ -95,12 +95,12 @@ theo `giao-dien`.
 ## Cài
 
 - **claude.ai (phiên cloud, Cowork):** [claude.ai/customize/plugins](https://claude.ai/customize/plugins) → Add → Add
-  marketplace → `deniahc566/litex_skills`. Repo private: nối GitHub và cho Claude GitHub App vào repo này khi hộp thoại
-  hỏi. Mở một phiên mới để nạp (phiên đang chạy không nhận).
+  marketplace → `deniahc566/claude_skills`. Repo public nên đọc được mà không cần cấp quyền GitHub. Mở một phiên mới để
+  nạp (phiên đang chạy không nhận).
 - **Terminal (laptop, server):** đăng nhập Claude Code bằng cùng tài khoản claude.ai (`/login`, Claude Code 2.1.273 trở
-  lên) thì plugin tự đồng bộ. Hoặc cài riêng (máy cần quyền đọc repo private qua git):
+  lên) thì plugin tự đồng bộ. Hoặc cài riêng:
   ```bash
-  claude plugin marketplace add deniahc566/litex_skills
+  claude plugin marketplace add deniahc566/claude_skills
   claude plugin install litex@litex-skills
   ```
   Đừng cài cả hai cách trên cùng một máy.
