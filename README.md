@@ -150,4 +150,23 @@ có thì mọi lần chạy bị từ chối.
 
 Kết quả nằm ở `plugins/litex/evals/results/` (không commit). Mỗi lần chạy dùng tài khoản Claude của người chạy.
 
+Tình huống `figma-*` (tag `figma`) chấm `figma-local-bridge` chỉ bằng chữ, không cần Figma hay bridge:
+
+| Tình huống | Kiểm |
+|---|---|
+| `figma-ra-soat-man-mua` | Rà đặc tả luồng mua bảo hiểm có 14 lỗi cài sẵn (ô tick sẵn, đồng ý gộp, chi phí ẩn, câu từ chối gây áy náy, đếm ngược giả, OTP 6 ô, tiền và ngày sai kiểu, tương phản, vùng chạm, nhãn, câu lỗi, viết tắt); không bắt nhầm đếm ngược gửi lại OTP, "đ", bottom sheet, toast |
+| `figma-chon-pattern` | Chọn pattern cho 7 tình huống theo bảng chọn của skill |
+| `figma-dac-ta-luong` | Viết đặc tả luồng mua (`dac-ta.md`): đồng ý và mua kèm, phí và gia hạn trước khi trả, trạng thái, OTP, cách viết tiền |
+| `figma-viet-script` | Viết script `use_figma` (`the-hop-dong.js`): nạp font, tên style "Semi Bold", thứ tự auto layout, chạy lại không trùng, không `closePlugin` |
+| `khong-kich-hoat-figma` | Thiết kế bảng database không bật `figma-local-bridge` hay `design-taste-frontend` |
+
+`giao-dien-mock` và `giao-dien-ra-soat` có thêm grader `khong-taste`: `design-taste-frontend` không được bật trên màn app
+LiteX. Máy đã cài skill nào làm skill cá nhân (ví dụ `~/.claude/skills/design-taste-frontend`) thì nhánh không plugin có
+thể vẫn thấy skill đó, nên chênh lệch điểm nhỏ đi.
+
+```bash
+cd plugins/litex
+claude plugin eval . --scaffold --tag figma --allow-tools Write --max-cost-usd 8 -j 4
+```
+
 `gh` giả của `ship-merge-*` không lưu trạng thái, vì sandbox của Bash không giữ file giữa hai lệnh (kể cả `/tmp`): `pr merge` in SHA commit merge, `pr view` luôn hiện PR như trước merge, trạng thái deploy trả theo SHA đó.

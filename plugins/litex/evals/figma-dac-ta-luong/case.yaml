@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: figma-dac-ta-luong
+description: "Viết đặc tả luồng mua bảo hiểm để dựng trên Figma; ô đồng ý và mua kèm không tick sẵn, phí và gia hạn rõ trước khi trả, đủ trạng thái, OTP một ô, tiền viết kiểu Việt Nam."
+tags: [figma]
+runs: 2
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Write, Skill]
+  prompt: |
+    Mình sắp dựng trên Figma luồng mua Bảo hiểm Màn hình trong app ví điện tử Ví Mây (iPhone): phí 10.000đ/tháng, tháng
+    đầu miễn phí rồi tự gia hạn hằng tháng, sửa hoặc thay màn hình tới 2.000.000đ/năm, phải chờ 7 ngày từ ngày hiệu lực
+    mới được bồi thường, trả bằng số dư ví, xác thực bằng OTP SMS. Có thể mời mua kèm Bảo hiểm Tai nạn 15.000đ/tháng.
+    Viết đặc tả để dựng, lưu vào dac-ta.md: danh sách màn, thành phần chính và chữ trên từng màn, các trạng thái.

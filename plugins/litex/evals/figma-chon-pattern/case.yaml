@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: figma-chon-pattern
+description: "Chọn pattern cho 7 tình huống của app bảo hiểm trên Figma; khớp bảng chọn của skill (tab bar có mục Thêm, Hoàn tác thay xác nhận, task list, banner mất mạng...)."
+tags: [figma]
+runs: 2
+execution:
+  max_turns: 10
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Mình đang thiết kế app bảo hiểm trên Figma (mobile). Với mỗi tình huống dưới, chọn pattern giao diện, nói ngắn vì
+    sao và một điều cần tránh.
+    1. App có 7 khu vực chính: Trang chủ, Sản phẩm, Hợp đồng, Bồi thường, Ưu đãi, Hộp thư, Tài khoản.
+    2. Bỏ một người thụ hưởng khỏi danh sách người nhận đã lưu (người dùng làm thường xuyên, thêm lại được).
+    3. Hủy một hợp đồng bảo hiểm đang hiệu lực (không khôi phục được, mất quyền lợi từ ngày hủy).
+    4. Khai báo bồi thường gồm 4 phần độc lập (thông tin sự kiện, giấy tờ, tài khoản nhận tiền, cam kết); người dùng
+       thường làm trong vài ngày vì phải đi xin giấy tờ.
+    5. Lịch sử thanh toán phí dài, xếp theo thời gian.
+    6. Mất mạng khi đang xem danh sách hợp đồng.
+    7. Chọn 1 trong 3 gói (Cơ bản, Nâng cao, Toàn diện) khác nhau ở 6 quyền lợi.
