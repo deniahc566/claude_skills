@@ -69,6 +69,19 @@ nguồn, hai skill này không có trong plugin.
 |---|---|
 | `web-typography` | Chọn, ghép font; cỡ chữ, line-height, độ dài dòng, thang tiêu đề; chữ co theo màn (`clamp()`); nạp web font (`font-display`, subset, variable font) |
 
+`figma-local-bridge` chép nguyên thư mục `skills/figma-local-bridge/` của
+[deniahc566/FigmaMCP-LocalBridge](https://github.com/deniahc566/FigmaMCP-LocalBridge) (MIT, bridge bản 0.2.0) ngày
+01/12/2026, kèm `LICENSE` của repo đó. Bản gốc ở repo bridge: sửa ở đó trước rồi chép lại sang đây. Phần A (guideline
+UI/UX: quy trình, layout, chữ, màu, component, thư viện pattern, luồng, chữ trên giao diện, accessibility, chuyển động,
+design system, bàn giao, checklist rà soát) dùng được ở mọi phiên. Phần B (dựng trong Figma) cần MCP server
+`figma-local` và plugin "Figma MCP Bridge" chạy trong Figma desktop, nên chỉ chạy được trên laptop. Mục B7 "Project
+conventions" để trống: quy tắc riêng của từng dự án ghi trong `CLAUDE.md` của dự án đó. Giao diện HTML của app LiteX vẫn
+theo `giao-dien`.
+
+| Skill | Dùng khi |
+|---|---|
+| `figma-local-bridge` | Thiết kế, sửa, rà màn hình và luồng trong Figma qua tool `figma_local_*`: guideline UI/UX (pattern, component, chữ, accessibility, định dạng và quy định Việt Nam) và quy tắc dựng bằng Plugin API |
+
 ### Chạy cùng nhau
 
 | Việc | Chuỗi skill |
