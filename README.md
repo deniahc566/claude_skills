@@ -82,6 +82,20 @@ theo `giao-dien`.
 |---|---|
 | `figma-local-bridge` | Thiết kế, sửa, rà màn hình và luồng trong Figma qua tool `figma_local_*`: guideline UI/UX (pattern, component, chữ, accessibility, định dạng và quy định Việt Nam) và quy tắc dựng bằng Plugin API |
 
+`design-taste-frontend` (thư mục `taste-skill/`) chép nguyên `skills/taste-skill/` của
+[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT, bản 2.5.1, commit `952435f` ngày 27/11/2026), kèm
+`LICENSE` của nguồn. Ảnh mẫu trong `assets/` có giấy phép riêng (Unsplash License và các giấy phép Creative Commons), ghi trong các file credits đi
+kèm; trang dùng ảnh đó phải ghi nguồn ở chân trang như skill dặn. Skill dành cho website giới thiệu, landing page (có
+hero, ảnh, hiệu ứng), cần Node 22+ và Chrome hoặc Edge để kiểm trên trình duyệt thật. Skill có Stop hook chạy
+`scripts/gate.mjs`: hook chỉ chặn kết thúc lượt khi thư mục đang làm có `.taste-skill/build.json` (một bản dựng do skill
+mở), không có thì cho qua ngay. Màn làm việc của app LiteX (claims, Đối soát, cổng, Analytics) vẫn theo `giao-dien`:
+không hero, bảng thay vì lưới thẻ. Máy đã cài riêng skill này ở `~/.claude/skills/design-taste-frontend` thì bỏ bản đó để
+khỏi có hai bản.
+
+| Skill | Dùng khi |
+|---|---|
+| `design-taste-frontend` | Làm, làm lại, rà website giới thiệu, landing page, trang sản phẩm (HTML tĩnh hoặc React, Next.js, Vue, Svelte, Astro, Tailwind); trang trông "như AI làm" |
+
 ### Chạy cùng nhau
 
 | Việc | Chuỗi skill |
