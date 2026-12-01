@@ -1,6 +1,6 @@
 ---
 name: bieu-do
-description: Vẽ và rà biểu đồ, thẻ số, bảng số cho trang báo cáo, cổng Tổng quan, LiteX Analytics, slide và file phân tích của LiteX: chọn loại biểu đồ, tiêu đề nói kết luận, nhãn số, vạch mục tiêu, bảng màu LiteX. Dùng khi thêm hoặc sửa biểu đồ (Chart.js ở flow/trang, litex-analytics), vẽ hình cho báo cáo, hoặc review một trang số liệu.
+description: "Vẽ và rà biểu đồ, thẻ số, bảng số cho trang báo cáo, cổng Tổng quan, LiteX Analytics, slide và file phân tích của LiteX: chọn loại biểu đồ, tiêu đề nói kết luận, nhãn số, vạch mục tiêu, bảng màu LiteX. Dùng khi thêm hoặc sửa biểu đồ (Chart.js ở flow/trang, litex-analytics), vẽ hình cho báo cáo, hoặc review một trang số liệu."
 ---
 
 # Biểu đồ LiteX
