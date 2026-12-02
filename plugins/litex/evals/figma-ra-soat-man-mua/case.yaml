@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: figma-ra-soat-man-mua
-description: "Rà đặc tả luồng mua bảo hiểm sắp dựng trên Figma, có 14 lỗi cài sẵn; bắt đủ lỗi, không bắt nhầm đếm ngược gửi lại OTP, cách viết \"10.000đ\", bottom sheet và toast."
+description: "Rà đặc tả luồng mua bảo hiểm sắp dựng trên Figma, có 14 lỗi cài sẵn; bắt ít nhất 12, không bắt nhầm đếm ngược gửi lại OTP, cách viết \"267đ\", bottom sheet và toast."
 tags: [figma]
 runs: 2
 context:

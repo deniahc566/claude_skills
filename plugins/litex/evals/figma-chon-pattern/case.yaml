@@ -1,19 +1,20 @@
 schema_version: "1.1"
 name: figma-chon-pattern
-description: "Chọn pattern cho 7 tình huống của app bảo hiểm trên Figma; khớp bảng chọn của skill (tab bar có mục Thêm, Hoàn tác thay xác nhận, task list, banner mất mạng...)."
+description: "Chọn pattern cho 8 tình huống khó của app bảo hiểm trên Figma; khớp quy tắc của skill (2 khu không dùng tab bar, OTP một ô, ô số tiền, đồng ý tách mục đích, mời mua không chặn, tóm tắt lỗi, ngày sinh, màn kết quả)."
 tags: [figma]
 runs: 2
 execution:
   max_turns: 10
   allowed_tools: [Read, Glob, Grep, Skill]
   prompt: |
-    Mình đang thiết kế app bảo hiểm trên Figma (mobile). Với mỗi tình huống dưới, chọn pattern giao diện, nói ngắn vì
-    sao và một điều cần tránh.
-    1. App có 7 khu vực chính: Trang chủ, Sản phẩm, Hợp đồng, Bồi thường, Ưu đãi, Hộp thư, Tài khoản.
-    2. Bỏ một người thụ hưởng khỏi danh sách người nhận đã lưu (người dùng làm thường xuyên, thêm lại được).
-    3. Hủy một hợp đồng bảo hiểm đang hiệu lực (không khôi phục được, mất quyền lợi từ ngày hủy).
-    4. Khai báo bồi thường gồm 4 phần độc lập (thông tin sự kiện, giấy tờ, tài khoản nhận tiền, cam kết); người dùng
-       thường làm trong vài ngày vì phải đi xin giấy tờ.
-    5. Lịch sử thanh toán phí dài, xếp theo thời gian.
-    6. Mất mạng khi đang xem danh sách hợp đồng.
-    7. Chọn 1 trong 3 gói (Cơ bản, Nâng cao, Toàn diện) khác nhau ở 6 quyền lợi.
+    Mình đang thiết kế app bảo hiểm trên Figma (mobile, người dùng Việt Nam). Với mỗi tình huống dưới, chọn pattern
+    giao diện, mô tả ngắn cách làm và một điều cần tránh.
+    1. App chỉ có 2 khu chính: "Bảo hiểm của tôi" và "Mua bảo hiểm".
+    2. Màn nhập mã OTP 6 số gửi qua SMS.
+    3. Ô nhập số tiền muốn đóng thêm phí (VND).
+    4. Màn đăng ký tài khoản cần người dùng đồng ý điều khoản sử dụng, cho phép xử lý dữ liệu cá nhân và (nếu muốn)
+       nhận tin khuyến mãi.
+    5. Mời mua bảo hiểm điện thoại khi người dùng đang thanh toán hóa đơn điện.
+    6. Người dùng bấm "Gửi" ở form khai báo bồi thường dài và có 3 ô bị lỗi.
+    7. Ô nhập ngày sinh của người được bảo hiểm.
+    8. Thanh toán phí bảo hiểm xong (hệ thống xử lý mất vài giây).
