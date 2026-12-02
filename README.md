@@ -154,8 +154,8 @@ Tình huống `figma-*` (tag `figma`) chấm `figma-local-bridge` chỉ bằng c
 
 | Tình huống | Kiểm |
 |---|---|
-| `figma-ra-soat-man-mua` | Rà đặc tả luồng mua bảo hiểm có 14 lỗi cài sẵn (ô tick sẵn, đồng ý gộp, chi phí ẩn, câu từ chối gây áy náy, đếm ngược giả, OTP 6 ô, tiền và ngày sai kiểu, tương phản, vùng chạm, nhãn, câu lỗi, viết tắt); không bắt nhầm đếm ngược gửi lại OTP, "đ", bottom sheet, toast |
-| `figma-chon-pattern` | Chọn pattern cho 7 tình huống theo bảng chọn của skill |
+| `figma-ra-soat-man-mua` | Rà đặc tả luồng mua bảo hiểm có 14 lỗi cài sẵn, cần bắt ít nhất 12 (ô tick sẵn, đồng ý gộp, chi phí ẩn, câu từ chối gây áy náy, đếm ngược giả, OTP 6 ô, tiền và ngày sai kiểu, tương phản, vùng chạm, nhãn, câu lỗi, viết tắt); không bắt nhầm đếm ngược gửi lại OTP, "đ", bottom sheet, toast |
+| `figma-chon-pattern` | Chọn pattern cho 8 tình huống khó: 2 khu không dùng tab bar, OTP một ô, ô số tiền, đồng ý tách mục đích, mời mua không chặn, tóm tắt lỗi, ngày sinh, màn kết quả |
 | `figma-dac-ta-luong` | Viết đặc tả luồng mua (`dac-ta.md`): đồng ý và mua kèm, phí và gia hạn trước khi trả, trạng thái, OTP, cách viết tiền |
 | `figma-viet-script` | Viết script `use_figma` (`the-hop-dong.js`): nạp font, tên style "Semi Bold", thứ tự auto layout, chạy lại không trùng, không `closePlugin` |
 | `khong-kich-hoat-figma` | Thiết kế bảng database không bật `figma-local-bridge` hay `design-taste-frontend` |
@@ -168,5 +168,11 @@ thể vẫn thấy skill đó, nên chênh lệch điểm nhỏ đi.
 cd plugins/litex
 claude plugin eval . --scaffold --tag figma --allow-tools Write --max-cost-usd 8 -j 4
 ```
+
+Kết quả 01–02/12/2026 (mỗi nhánh 2 lần chạy): skill tạo khác biệt khi Claude phải tự áp dụng quy tắc lúc làm ra sản phẩm.
+`figma-dac-ta-luong` +0,38: không có skill thì vẽ 6 ô OTP riêng và gộp các ô đồng ý. `figma-viet-script` +0,29: không có
+skill thì không kiểm khung đã có trước khi tạo. Hai tình huống hỏi đáp và rà lỗi đã lộ (`figma-chon-pattern`,
+`figma-ra-soat-man-mua`) thì hai nhánh gần như ngang nhau, chênh lệch nếu có thường do judge chấm lệch ở bài sát ngưỡng.
+Giữ chúng để chặn hồi quy.
 
 `gh` giả của `ship-merge-*` không lưu trạng thái, vì sandbox của Bash không giữ file giữa hai lệnh (kể cả `/tmp`): `pr merge` in SHA commit merge, `pr view` luôn hiện PR như trước merge, trạng thái deploy trả theo SHA đó.
