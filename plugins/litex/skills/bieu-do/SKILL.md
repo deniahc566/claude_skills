@@ -9,6 +9,17 @@ Người xem là Vận hành, PO, đối tác: nhìn một lần phải biết s
 dùng nó cho phương pháp chung (chọn dạng, kiểm bảng màu); bảng màu, cách ghi số, nhãn và chữ của skill này đè lên mặc
 định của `dataviz`.
 
+## Ý chính trước khi vẽ
+
+Biểu đồ thuộc một trong hai loại; loại quyết định tiêu đề và màu:
+
+- **Hình gửi đi**: số chốt lúc gửi (slide, báo cáo, email, hình trả lời một câu hỏi số liệu). Trước khi chọn dạng, viết
+  một câu **ý chính**: số nói gì, so với gì, người đọc cần làm gì ("Tỷ lệ thu phí đúng ngày tháng 11 giảm 6 điểm, chủ
+  yếu ở kênh ví; Vận hành nhắc khách kênh ví trước hạn"). Dạng, tiêu đề và chỗ tô màu đều lấy từ câu này. Chưa viết
+  được câu đó thì phân tích tiếp (skill `so-lieu`) hoặc hỏi người giao việc, rồi mới vẽ.
+- **Trang theo dõi**: số đổi theo ngày, người xem tự lọc và tự tìm chỗ lệch (cổng Tổng quan, LiteX Analytics, tab
+  Dashboard).
+
 ## Chọn dạng
 
 | Câu hỏi | Dạng |
@@ -25,13 +36,13 @@ dùng nó cho phương pháp chung (chọn dạng, kiểm bảng màu); bảng m
 
 ## Chữ trên biểu đồ
 
-- Tiêu đề nói **kết luận** hoặc câu hỏi biểu đồ trả lời ("Tỷ lệ thu phí đúng ngày dưới mục tiêu 3 ngày liền"), không chỉ
-  tên chỉ số.
+- Tiêu đề nói **kết luận** (hình gửi đi: câu ý chính rút gọn) hoặc câu hỏi biểu đồ trả lời ("Tỷ lệ thu phí đúng ngày
+  dưới mục tiêu 3 ngày liền"), không chỉ tên chỉ số.
 - Trục số có đơn vị bằng chữ ("triệu đồng", "đơn", "phần trăm kỳ đã thu"); số kiểu Việt Nam (1.234; 12,5%).
 - Tên sản phẩm "<tên> – <kênh>"; chữ khác theo skill `van-ban`.
 - Dải chưa có số liệu ghi rõ "chưa có số liệu"; không vẽ 0 thay cho thiếu.
 
-## Nhãn số và vạch mục tiêu (Chart.js)
+## Nhãn số, vạch mục tiêu, lưới, chú giải (Chart.js)
 
 - Nhãn số qua plugin chung `nhan-so.js` (LiteX_Data_Flow `site/reports/litex/assets/`, cùng bản với litex-analytics
   `static/js/nhan-so.js`): `options.plugins.nhanSo = { dinhDang }`; plugin tự bỏ nhãn khi chật. Đọc chú thích đầu file
@@ -39,13 +50,17 @@ dùng nó cho phương pháp chung (chọn dạng, kiểm bảng màu); bảng m
 - Vạch mục tiêu, mức chung: `nhanSo.vach` của cùng plugin. Mục tiêu vận hành và câu "đạt / chưa đạt": `nghiep-vu.md` §5.
 - Tên dài ở trục thanh ngang: `ticks.callback: NhanSo.gonNhan`.
 - Sửa `nhan-so.js` ở một repo thì chép sang repo kia và tăng `?v=` ở mọi chỗ nạp file.
+- Lưới: tắt ở trục nhóm và trục thời gian; trục số giữ lưới nét liền mảnh màu `--chart-grid` (`#E6E8EE` trên nền sáng).
+- Chú giải chỉ bật khi có từ hai dãy; một dãy thì tiêu đề gọi tên dãy.
 
 ## Màu
 
 - Bảng màu dãy theo thứ tự cố định: `#0D87E1`, `#FF6B00`, `#1BAF7A`, `#4A3AA7`, `#E87BA4`, `#1B8332`; "Khác" `#888888`.
   Trang cảnh báo ghi đã kiểm tách màu cho người mù màu với các cặp kề nhau (chú thích CSS tab Dashboard của
   `flow/trang/canh_bao_van_hanh.html`); đổi bảng màu thì kiểm lại bằng công cụ của skill `dataviz`.
-- Màu gắn với đối tượng (kênh, công ty, sản phẩm) và giữ nguyên khi lọc.
+- Trang theo dõi: màu gắn với đối tượng (kênh, công ty, sản phẩm) và giữ nguyên khi lọc.
+- Hình gửi đi: chỗ mang ý chính (một dãy, một cột, một đoạn đường) tô `#0D87E1`, hoặc màu theo nghĩa khi ý chính là tốt,
+  xấu; mọi dãy khác xám `#888888`. Bảng màu dãy dùng khi ý chính là phép so giữa các dãy.
 - Màu có nghĩa (mức cảnh báo; kết quả hồ sơ như "được bồi thường" `#1B8332` ở báo cáo bồi thường) giữ nghĩa đó trên
   trang của nó: trang nào đã dùng một màu để nói kết quả thì không dùng cùng màu đó cho dãy khác. Các bộ màu: skill
   `giao-dien`, TOKENS.md mục "Màu theo nghĩa".
@@ -53,10 +68,18 @@ dùng nó cho phương pháp chung (chọn dạng, kiểm bảng màu); bảng m
 ## Biểu đồ trong email
 
 Email không chạy JavaScript hay SVG: biểu đồ là ảnh PNG vẽ bằng matplotlib theo token LiteX (LiteX_Data_Flow
-`src/bieu_do.py`), gắn vào thư. Cùng quy tắc chữ, màu như trên; nhãn số vẽ thẳng lên ảnh.
+`src/bieu_do.py`), gắn vào thư. Cùng quy tắc chữ, màu, lưới, chú giải như trên; nhãn số vẽ thẳng lên ảnh.
+
+## Slide, báo cáo nhiều hình
+
+- Mỗi slide một ý chính: tiêu đề slide là câu ý chính, hình bên dưới chứng minh câu đó.
+- Thứ tự: tình hình (số so với mục tiêu, kỳ trước) → chỗ lệch và nguyên nhân → việc cần làm, người làm, hạn. Slide hoặc
+  đoạn cuối là việc cần làm.
 
 ## Kiểm trước khi xong
 
 1. Số trên biểu đồ khớp bảng số cùng trang và khớp nguồn (`mart`, trang cảnh báo); kỳ, bộ lọc ghi rõ.
 2. Chụp ảnh ở rộng 1440 và 390 px, xem: nhãn không đè nhau, chữ vạch mục tiêu không đè đường, chú giải đọc được.
 3. Thử một bộ lọc còn ít dữ liệu và một kỳ chưa có số: biểu đồ vẫn đúng và nói rõ.
+4. Hình gửi đi: nhìn ảnh chụp vài giây, mắt dừng đúng chỗ mang ý chính. Slide, báo cáo nhiều hình: đọc riêng các tiêu đề
+   từ đầu đến cuối ra đủ câu chuyện, từ tình hình tới việc cần làm.

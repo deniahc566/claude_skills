@@ -1,6 +1,6 @@
 {
   "name": "litex",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Bộ skill dùng chung của LiteX: quy trình phát triển (từ mattpocock/skills), chữ trên web (từ wondelai/skills), website giới thiệu (từ Leonxlnx/taste-skill), thiết kế UI/UX trên Figma (từ FigmaMCP-LocalBridge) và skill riêng LiteX cho giao diện, biểu đồ, số liệu, kho dữ liệu, thiết kế hệ thống, văn bản, merge và theo deploy.",
   "author": {
     "name": "LiteX"
