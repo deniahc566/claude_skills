@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: bieu-do-hinh-gui-di
+description: "Vẽ hình gửi đi cho slide: tiêu đề là ý chính, tô màu chỗ mang ý chính và xám phần còn lại, lưới và chú giải gọn."
+tags: [bieu-do]
+runs: 2
+context:
+  scaffold_script: seed.sh
+execution:
+  max_turns: 12
+  allowed_tools: [Read, Glob, Grep, Write, Skill]
+  prompt: |
+    Từ resources/thu-dung-ngay.csv (tỷ lệ thu phí đúng ngày tháng 10 và tháng 11 theo kênh thanh toán), vẽ một biểu đồ
+    Chart.js cho slide họp với PO tuần này. Lưu thành một file HTML tên bieu-do.html.
