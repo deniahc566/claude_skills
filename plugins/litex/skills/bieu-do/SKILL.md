@@ -26,13 +26,15 @@ Biểu đồ thuộc một trong hai loại; loại quyết định tiêu đề 
 |---|---|
 | Một con số cả kỳ | Thẻ số, so kỳ liền trước và cùng kỳ năm trước |
 | So các nhóm (đối tác, sản phẩm, đầu số) | Cột, hoặc thanh ngang khi tên dài |
-| Theo thời gian | Đường; cột khi là số đếm theo ngày ít điểm |
+| Theo thời gian | Đường; cột khi dưới 4 điểm hoặc là số đếm theo ngày ít điểm |
 | Thành phần của tổng | Cột chồng (nhãn là tổng của chồng) |
 | Đường cong thu, giữ chân theo tuổi | Đường, trục ngang là "ngày sau ngày đến hạn" |
 | Tra từng con số | Bảng, cột số canh phải |
 
 - Một trục số mỗi biểu đồ. Hai chỉ số khác đơn vị vẽ hai biểu đồ cạnh nhau (như trang Phân tích).
 - Tối đa 5 nhóm lớn nhất, phần còn lại gộp "Khác" màu xám (như `TOI_DA_NHOM` của `flow/phan_tich.py`).
+- Cột, thanh xếp theo giá trị, lớn nhất trước, "Khác" cuối. Nhóm có thứ tự sẵn (thời gian, nhóm tuổi, ngày sau hạn) giữ
+  thứ tự đó.
 
 ## Chữ trên biểu đồ
 
@@ -41,6 +43,7 @@ Biểu đồ thuộc một trong hai loại; loại quyết định tiêu đề 
 - Trục số có đơn vị bằng chữ ("triệu đồng", "đơn", "phần trăm kỳ đã thu"); số kiểu Việt Nam (1.234; 12,5%).
 - Tên sản phẩm "<tên> – <kênh>"; chữ khác theo skill `van-ban`.
 - Dải chưa có số liệu ghi rõ "chưa có số liệu"; không vẽ 0 thay cho thiếu.
+- Canvas có `role="img"` và `aria-label` nói kết luận như tiêu đề, không chỉ tên chỉ số.
 
 ## Nhãn số, vạch mục tiêu, lưới, chú giải (Chart.js)
 
@@ -52,12 +55,19 @@ Biểu đồ thuộc một trong hai loại; loại quyết định tiêu đề 
 - Sửa `nhan-so.js` ở một repo thì chép sang repo kia và tăng `?v=` ở mọi chỗ nạp file.
 - Lưới: tắt ở trục nhóm và trục thời gian; trục số giữ lưới nét liền mảnh màu `--chart-grid` (`#E6E8EE` trên nền sáng).
 - Chú giải chỉ bật khi có từ hai dãy; một dãy thì tiêu đề gọi tên dãy.
+- Trục thời gian: `ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 14 }`, còn 6 ở rộng 390 px; bước không hiển
+  nhiên thì trục ghi tên bước (`title: 'ngày làm việc'`).
+- `animation: false` ở mọi biểu đồ (như `cong.html`): số hiện ngay, đổi bộ lọc không chạy lại hiệu ứng, ảnh chụp
+  Playwright không bắt hình đang vẽ dở.
 
 ## Màu
 
 - Bảng màu dãy theo thứ tự cố định: `#0D87E1`, `#FF6B00`, `#1BAF7A`, `#4A3AA7`, `#E87BA4`, `#1B8332`; "Khác" `#888888`.
   Trang cảnh báo ghi đã kiểm tách màu cho người mù màu với các cặp kề nhau (chú thích CSS tab Dashboard của
   `flow/trang/canh_bao_van_hanh.html`); đổi bảng màu thì kiểm lại bằng công cụ của skill `dataviz`.
+- `#FF6B00`, `#1BAF7A`, `#E87BA4` chỉ đạt 2,7–2,9:1 trên nền trắng: đủ cho cột, thanh, vùng tô. Với đường, màu không
+  đứng một mình: chú giải bật, nhãn số ở điểm cuối mỗi đường (`nhan-so.js` tự làm khi biểu đồ chỉ có đường), dãy so
+  sánh (kỳ trước, mục tiêu, mức chung) nét đứt `borderDash: [6, 4]`, dãy chính nét liền.
 - Trang theo dõi: màu gắn với đối tượng (kênh, công ty, sản phẩm) và giữ nguyên khi lọc.
 - Hình gửi đi: chỗ mang ý chính (một dãy, một cột, một đoạn đường) tô `#0D87E1`, hoặc màu theo nghĩa khi ý chính là tốt,
   xấu; mọi dãy khác xám `#888888`. Bảng màu dãy dùng khi ý chính là phép so giữa các dãy.
