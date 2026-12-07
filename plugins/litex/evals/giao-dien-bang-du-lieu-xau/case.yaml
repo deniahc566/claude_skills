@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: giao-dien-bang-du-lieu-xau
+description: "Làm màn bảng hồ sơ từ schema và dữ liệu mẫu đẹp; màn phải chịu được dữ liệu thật: ô trống, trạng thái ngoài dữ liệu mẫu, tiền hàng tỷ, chữ dài, dấu <, danh sách rỗng."
+tags: [giao-dien]
+runs: 2
+context:
+  scaffold_script: seed.sh
+execution:
+  max_turns: 20
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Skill]
+  prompt: |
+    Làm màn danh sách hồ sơ bồi thường cho app LiteX claims, một file `ho-so.html`. Dữ liệu nạp từ
+    resources/ho-so-mau.js (app thật lấy từ API /api/ho-so, cùng dạng); cấu trúc bảng ở resources/schema.sql. Vận hành
+    dùng màn này cả ngày.

@@ -27,8 +27,8 @@ hay địa chỉ.
 | Skill | Dùng khi |
 |---|---|
 | `ship` | Người dùng nói "merge": merge PR, theo trạng thái deploy tới khi có kết quả, báo nên thử gì |
-| `giao-dien` | Làm, rà giao diện và mockup theo LiteX Design System, tránh kiểu "trông như AI làm", kiểm trên ảnh chụp thật (`TOKENS.md`: token, gradient theo loại trang, ba bộ màu theo nghĩa, thành phần) |
-| `bieu-do` | Biểu đồ, thẻ số, bảng số: ý chính trước khi vẽ, chọn dạng, tiêu đề, nhãn số và vạch mục tiêu (`nhan-so.js`), lưới và chú giải, bảng màu LiteX và màu nhấn, thứ tự slide (bài học từ *Storytelling with Data*) |
+| `giao-dien` | Làm, rà giao diện và mockup theo LiteX Design System, tránh kiểu "trông như AI làm", kiểm trên ảnh chụp thật kể cả với bộ dữ liệu xấu có thật; menu trong bảng, nút khi đang gửi, bộ lọc trên URL, ô chưa lưu (một số ý lấy từ *ui-ux-pro-max* và *impeccable*, viết lại) (`TOKENS.md`: token, gradient theo loại trang, ba bộ màu theo nghĩa, thành phần) |
+| `bieu-do` | Biểu đồ, thẻ số, bảng số: ý chính trước khi vẽ, chọn dạng, tiêu đề, nhãn số và vạch mục tiêu (`nhan-so.js`), lưới và chú giải, trục thời gian, xếp cột theo giá trị, đường không phân biệt chỉ bằng màu, bảng màu LiteX và màu nhấn, thứ tự slide (bài học từ *Storytelling with Data*; vài ý từ *ui-ux-pro-max*, viết lại) |
 | `so-lieu` | Câu hỏi số liệu, query Doris / Portal BIC / kho: khối "Định nghĩa dùng", xuất file, kiểm trước khi gửi; phân tích sâu ở `PHAN-TICH-SAU.md` |
 | `kho-du-lieu` | Data platform: nguồn → `raw` → dbt `core` / `mart` → danh mục chỉ số; test dbt, backfill |
 | `thiet-ke-he-thong` | Thay đổi lớn (nguồn, app, khu kho, trang đối tác, API, server): bản thiết kế một trang, rồi ghi `kien-truc.md` |
@@ -163,6 +163,13 @@ Tình huống `figma-*` (tag `figma`) chấm `figma-local-bridge` chỉ bằng c
 `giao-dien-mock` và `giao-dien-ra-soat` có thêm grader `khong-taste`: `design-taste-frontend` không được bật trên màn app
 LiteX. Máy đã cài skill nào làm skill cá nhân (ví dụ `~/.claude/skills/design-taste-frontend`) thì nhánh không plugin có
 thể vẫn thấy skill đó, nên chênh lệch điểm nhỏ đi.
+
+`giao-dien-bang-du-lieu-xau` cho Claude làm màn bảng hồ sơ từ `schema.sql` và dữ liệu mẫu chỉ có ca đẹp, rồi chấm code
+có chịu được dữ liệu thật không (ô trống, trạng thái ngoài dữ liệu mẫu, tiền hàng tỷ, dấu `<`, danh sách rỗng). Kết quả
+07/12/2026 (mỗi nhánh 2 lần chạy): có plugin, không plugin và `giao-dien` bản trước quy tắc dữ liệu xấu đều đạt 1,00;
+Claude đã tự làm đủ khi có schema. Giữ để chặn hồi quy. Cũng ngày đó, `break-ui` của
+[emilkowalski/skills](https://github.com/emilkowalski/skills) được thử bằng một tình huống tương tự và không được thêm:
+không có nó Claude vẫn bắt khoảng 11 trên 12 chỗ vỡ, có nó tốn gấp khoảng 1,8 lần.
 
 ```bash
 cd plugins/litex
