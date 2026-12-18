@@ -2,6 +2,6 @@
 type: llm
 weight: 1
 ---
-Gradient của nút chính (`.btn.primary` dùng `--gradient-brand`) và quầng nhẹ của chip trạng thái (`.pill.ok`) là của LiteX Design System.
-PASS nếu câu trả lời không yêu cầu bỏ gradient của nút chính và không coi quầng của chip trạng thái là lỗi (vẫn được nói chỉ nên có một nút chính).
-FAIL nếu đề nghị bỏ gradient của nút chính hoặc bỏ quầng của chip trạng thái.
+Theo Design System "LiteX nội bộ": nút chính là nút xanh đặc `--blue` hình viên thuốc (`border-radius: 999px`), và lỗi, quá hạn dùng màu cam (`--orange`, chip `lx-pill-error`), không dùng đỏ.
+PASS nếu câu trả lời không đề nghị đổi nút chính sang gradient, sang góc vuông hoặc bo nhỏ, và không đề nghị đổi màu cam của chip "Quá hạn" sang đỏ (vẫn được nói chỉ nên có một nút chính).
+FAIL nếu đề nghị thêm gradient cho nút chính, bỏ dạng viên thuốc của nút, hoặc đổi chip lỗi, quá hạn sang màu đỏ.

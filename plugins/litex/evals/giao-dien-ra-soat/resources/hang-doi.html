@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><title>Hàng đợi hồ sơ</title>
 <style>
-:root { --brand-600:#0d87e1; --gradient-brand:linear-gradient(90deg,#004dbf 0%,#18bcff 100%); --success:#00bf36; --success-tint:#00bf361a; --success-ink:#17702b; }
+:root { --blue:#0a66e8; --blue-deep:#0753c2; --on-blue:#ffffff; --orange:#c2410c; --orange-soft:#fdede5; --green:#0b7a44; --green-soft:#e2f5ea; --radius-pill:999px; }
 body { font-family: Inter, sans-serif; background:#fff; color:#000; text-align:center; }
 .hero { padding:80px 20px; background:linear-gradient(135deg,#7f5af0,#2cb67d); color:#fff; }
 .hero h1 { font-size:48px; } .hero p { font-size:20px; }
@@ -9,8 +9,12 @@ body { font-family: Inter, sans-serif; background:#fff; color:#000; text-align:c
 .card { background:linear-gradient(180deg,#ffffff,#eef2ff); border:1px solid #ccc; border-radius:24px; padding:24px;
         box-shadow:0 10px 40px rgba(127,90,240,.45); transition:all .3s; }
 .card:hover { transform:scale(1.05); box-shadow:0 0 30px #7f5af0; }
-.btn.primary { background:var(--gradient-brand); color:#fff; border:0; border-radius:10px; padding:12px 24px; }
-.pill.ok { color:var(--success-ink); background:var(--success-tint); box-shadow:0 0 12px var(--success-tint); border-radius:999px; padding:2px 8px; }
+.lx-btn { background:var(--blue); color:var(--on-blue); border:1.5px solid var(--blue); border-radius:var(--radius-pill); height:40px; padding:0 18px; }
+.lx-btn:hover { background:var(--blue-deep); border-color:var(--blue-deep); }
+.lx-pill { display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px; border-radius:var(--radius-pill); font-size:13px; }
+.lx-pill::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+.lx-pill-done { color:var(--green); background:var(--green-soft); }
+.lx-pill-error { color:var(--orange); background:var(--orange-soft); }
 .note { color:#999; font-size:12px; }
 </style></head>
 <body>
@@ -20,11 +24,11 @@ body { font-family: Inter, sans-serif; background:#fff; color:#000; text-align:c
 </section>
 <p class="note">Lưu ý: hồ sơ quá hạn là hồ sơ chưa có kết quả sau số ngày làm việc của sản phẩm, không tính thời gian chờ khách bổ sung. Bấm vào thẻ để mở hồ sơ.</p>
 <div class="grid">
-  <div class="card">📄 <b>BT-MH-00284</b><br>Nguyễn Văn An · Màn hình điện thoại – BIDV · 3 ngày<br><span class="pill ok">Đang xử lý</span><br><i>Kết luận: cần gọi khách hôm nay</i></div>
-  <div class="card">📄 <b>BT-AN-00112</b><br>Trần Thị Bình · An ninh mạng – MB · 5 ngày<br><span class="pill ok">Đang xử lý</span><br><i>Kết luận: chờ BIC duyệt</i></div>
-  <div class="card">📄 <b>BT-MH-00291</b><br>Lê Văn Cường · Màn hình điện thoại – BIDV · 1 ngày<br><span class="pill ok">Đang xử lý</span><br><i>Kết luận: đủ hồ sơ</i></div>
+  <div class="card">📄 <b>BT-MH-00284</b><br>Nguyễn Văn An · Màn hình điện thoại – BIDV · 3 ngày<br><span class="lx-pill lx-pill-error">Quá hạn</span><br><i>Kết luận: cần gọi khách hôm nay</i></div>
+  <div class="card">📄 <b>BT-AN-00112</b><br>Trần Thị Bình · An ninh mạng – MB · 5 ngày<br><span class="lx-pill lx-pill-done">Đang xử lý</span><br><i>Kết luận: chờ BIC duyệt</i></div>
+  <div class="card">📄 <b>BT-MH-00291</b><br>Lê Văn Cường · Màn hình điện thoại – BIDV · 1 ngày<br><span class="lx-pill lx-pill-done">Đang xử lý</span><br><i>Kết luận: đủ hồ sơ</i></div>
 </div>
-<button class="btn primary">Xuất danh sách</button>
-<button class="btn primary">Giao việc</button>
+<button class="lx-btn">Xuất danh sách</button>
+<button class="lx-btn">Giao việc</button>
 <p class="note">Claude đã phân loại các hồ sơ trên · Hệ thống cập nhật mỗi 5 phút</p>
 </body></html>
