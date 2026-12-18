@@ -1,6 +1,6 @@
 ---
 name: figma-local-bridge
-description: UI/UX design guideline plus build workflow for Figma through the figma_local_* tools (the self-hosted Figma MCP Local Bridge). Use whenever you design, redesign or review screens, flows, components or a design system in Figma; write UI copy for (Vietnamese) mobile apps; build or edit anything with figma_local_use_figma; upload images; read designs for code; or check a design visually. Covers the designer's process and principles, layout, typography, colour, components, patterns for finance and insurance flows, UX writing, accessibility, motion, design systems, handoff, review checklists, and the bridge's contract (queue, jobs, helper libraries, uploads, render visibility) with the Plugin API rules that cause most failures.
+description: UI/UX design guideline plus build workflow for Figma through the figma_local_* tools (the self-hosted Figma MCP Local Bridge). Use whenever you design, redesign or review screens, flows, components or a design system in Figma; write UI copy for (Vietnamese) mobile apps; build or edit anything with figma_local_use_figma; upload images; read designs for code; or check a design visually. Covers the designer's process and principles, layout, typography, colour, components, patterns for finance and insurance flows, UX writing, accessibility, motion, design systems, handoff, review checklists, and the bridge's contract (queue, jobs, batches across files, helper libraries, uploads, render visibility) with the Plugin API rules that cause most failures.
 ---
 
 # UI/UX design in Figma through the Local Bridge
@@ -87,8 +87,8 @@ Details and the definition of "done" per deliverable: [process-and-principles.md
 
 1. `figma_local_whoami`. Check, for the target file:
    - `bridge.plugins[]` has the file (match `fileKey`). If not: ask the user to run Plugins > Development > Figma MCP Bridge in that file.
-   - `version` is `0.2.0` or later. If missing or older: ask the user to close and re-run the plugin (jobs, uploads and `libs` need it).
-   - `visible` is `true` before any screenshot or export. If `false`: ask the user to put Figma side by side with this app (not behind it, not minimized). Data reads and writes still work while hidden; renders do not.
+   - `version` is `0.3.0` or later. If missing or older: ask the user to close and re-run the plugin (jobs, uploads and `libs` need 0.2.0; renders while Figma is hidden need 0.3.0).
+   - `visible`: whether Figma is on screen. With plugin 0.3.0+ renders work either way (while hidden they are drawn from SVG exports, see Images out). With an older plugin and `visible: false`, ask the user to put Figma side by side with this app before screenshots.
    - `libs.names`: the helper libraries you can load with `libs`.
 2. Take `fileKey` and `nodeId` from the URL (`node-id=12-34` → `12:34`). Never guess a node ID.
 
@@ -97,7 +97,7 @@ Details and the definition of "done" per deliverable: [process-and-principles.md
 1. **Scope.** One line: what is delivered (one screen, one component, tokens, a fix) and the acceptance checks (frame size, states, tokens). Don't grow the scope.
 2. **Inspect, read-only.**
    - `figma_local_get_metadata` (no nodeId → pages; with nodeId → structure).
-   - `figma_local_get_screenshot` of a reference screen (Figma visible).
+   - `figma_local_get_screenshot` of a reference screen.
    - One read-only `use_figma` that inventories a representative screen: instances → main component and key, bound variables, text/effect styles, fonts, frame sizes, spacing.
    - Match what the file already does: naming, sizes, spacing, page layout.
 3. **Search the design system before drawing.** `figma_local_get_libraries`, then one `figma_local_search_design_system` call with one intent per query. Priority: local component → library component → create new. An empty local-variables list does not mean there are no tokens (library variables are not local).
@@ -116,6 +116,13 @@ When the user's expected layers are missing, they are usually the user's own del
 **Calls run one at a time.** `use_figma` and `upload_assets` calls queue in the plugin in arrival order, so two writes never interleave. Still send writes one after another and wait for each result: the next call usually needs the previous one's IDs. Reads (`get_*`) do not wait behind the queue.
 
 **Every call is a job.** The result ends with `Ran in "<file>", page "<page>" as job <id>.`
+
+**Several files at once: `figma_local_use_figma_batch`.** Tool calls that change files run one after another, so separate `use_figma` calls for different files never overlap. To change several files in one round, send one batch: `jobs: [{ fileKey, code, description, libs?, timeoutMs? }]`, up to 20.
+- Jobs for different files run at the same time; jobs for the same file run in the order given, each after the previous one has replied. Each job is one undo step and one job ID.
+- A failed job does not stop the others, not even later jobs for the same file. A job that depends on an earlier one must check for what it needs (by name or plugin-data tag), or both go in one job.
+- Read the JSON summary first (`ok`, `failed`, per job `ok`, `jobId`, `ms`, `fileName`, `error`), then each job's block (`Job N of M: <description>`). At most 5 images per batch.
+- `wait: false` returns the job IDs at once; then `figma_local_get_job` with each job's `fileKey`, `jobId` and `waitMs`. Use it for long jobs instead of one long blocking call. Never re-send jobs that are still `queued` or `running`.
+- A batch is one round of independent jobs. When each step needs the previous step's IDs, make one call per step; to do that in several files at once, give each file its own subagent.
 
 **Timeouts do not stop code.** When a call times out, its code keeps running in Figma. The error says `... still running in the plugin as job <id>`.
 - Call `figma_local_get_job` with that `jobId` and `waitMs` (e.g. 60000) to get the result. Do **not** re-run the same code: it would apply the changes twice.
@@ -138,8 +145,9 @@ const L = await new AF('figma', await figma.clientStorage.getAsync('app_lib'))(f
 
 **Images out / visual checks.**
 - `figma_local_get_screenshot` saves a PNG and returns its path (read the file to see it), or pass `enableBase64Response: true` to get it inline.
-- Inside `use_figma`, `return await mcp.exportAsync(node, { format: 'PNG', constraint: { type: 'SCALE', value: 1 } })` returns the image inline (max 5 per call). `mcp.exportAsync` fails at once with a hint while Figma is not rendering; plain `node.exportAsync` would hang.
-- Renders need Figma visible. When hidden, screenshots fail immediately ("Figma is hidden, minimized or covered…"): ask the user to bring Figma to the front, don't retry in a loop. If an export is reported stuck, ask the user to close and re-run the plugin.
+- Inside `use_figma`, `return await mcp.exportAsync(node, { format: 'PNG', constraint: { type: 'SCALE', value: 1 } })` returns the image inline (max 5 per call). Always use `mcp.exportAsync`: plain `node.exportAsync` hangs while Figma is not rendering.
+- **Figma hidden** (minimized, covered, or the file in a background tab): with plugin 0.3.0+ renders still work. The plugin exports SVG and the server draws it to PNG, so files in background tabs can be checked too. Such images say `via: "svg"` / "drawn from an SVG export": layout, text, colour and shadows are reliable, but background blur and some blend modes may differ, so check those with Figma in front. While hidden, `mcp.exportAsync` PNG/JPG returns a stand-in that only becomes an image when returned: check `mcp.visible` before passing an export to `figma.createImage`. PDF exports fail while hidden.
+- With an older plugin, or if an SVG export also times out, screenshots fail at once ("Figma is hidden, minimized or covered…"): ask the user to re-run the plugin or bring Figma to the front, don't retry in a loop. If an export is reported stuck, ask the user to close and re-run the plugin.
 - Take screenshots one at a time.
 
 **Return values.** Results over 100,000 characters are cut. Return compact data (`id`, `name`, `type`, counts), never whole property maps across a collection. Nodes serialize as `{id, name, type}`.
@@ -211,14 +219,14 @@ Run the checklists in [design/review-checklists.md](references/design/review-che
 - No default names (`Frame 12`, `Rectangle 3`), no containers with several children and no auto layout, no collapsed text (width < 4 or height > 2000).
 - No unbound solid fills/strokes where tokens exist; text uses text styles; fonts are the product font; no missing fonts.
 - Repeated elements are instances; nothing detached without a reason.
-- Screenshot (Figma visible): no clipped text, overlaps, placeholder copy or black `currentColor` icons; contrast ≥ 4.5:1 for text, 3:1 for large text and UI parts; tap targets ≥ 44 (iOS) / 48 (Android).
+- Screenshot (Figma in front if the screen uses background blur or blend modes): no clipped text, overlaps, placeholder copy or black `currentColor` icons; contrast ≥ 4.5:1 for text, 3:1 for large text and UI parts; tap targets ≥ 44 (iOS) / 48 (Android).
 - Probes and temporary nodes removed; `skipInvisibleInstanceChildren` restored; viewport shows the result (`figma.viewport.scrollAndZoomIntoView([wrapper])`).
 
 Fix only what failed, re-check only that, and stop. Budget: two change attempts and one check for bulk edits; if the same error happens twice, read the API typings once and change approach.
 
 ## B6. Differences from Figma's hosted tool
 
-Do not copy these from Figma's official skills: `figma.createAutoLayout()`, `node.query()`, `node.set()`, `node.placeholder`, `node.screenshot()` (not in the public Plugin API), automatic rollback, page reset per call, parallel per-page fan-out of writes. The bridge has instead: local desktop fonts, `console.log` capture, single-expression returns, inline image returns, `figma.teamLibrary`, `libs`, `get_job`, `upload_assets`, one undo step per call.
+Do not copy these from Figma's official skills: `figma.createAutoLayout()`, `node.query()`, `node.set()`, `node.placeholder`, `node.screenshot()` (not in the public Plugin API), automatic rollback, page reset per call, parallel per-page fan-out of writes (writes to one file always run one at a time; only `use_figma_batch` jobs for different files run in parallel). The bridge has instead: local desktop fonts, `console.log` capture, single-expression returns, inline image returns, `figma.teamLibrary`, `libs`, `get_job`, `use_figma_batch`, `upload_assets`, one undo step per call.
 
 Not available here: `create_new_file`, `generate_figma_design`, `generate_diagram`, `generate_image`, `generate_vector_illustration`, `get_comments`, Code Connect publishing. Tell the user when a request needs one of them.
 

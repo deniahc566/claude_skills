@@ -27,8 +27,8 @@ hay địa chỉ.
 | Skill | Dùng khi |
 |---|---|
 | `ship` | Người dùng nói "merge": merge PR, theo trạng thái deploy tới khi có kết quả, báo nên thử gì |
-| `giao-dien` | Làm, rà giao diện và mockup theo LiteX Design System, tránh kiểu "trông như AI làm", kiểm trên ảnh chụp thật kể cả với bộ dữ liệu xấu có thật; menu trong bảng, nút khi đang gửi, bộ lọc trên URL, ô chưa lưu (một số ý lấy từ *ui-ux-pro-max* và *impeccable*, viết lại) (`TOKENS.md`: token, gradient theo loại trang, ba bộ màu theo nghĩa, thành phần) |
-| `bieu-do` | Biểu đồ, thẻ số, bảng số: ý chính trước khi vẽ, chọn dạng, tiêu đề, nhãn số và vạch mục tiêu (`nhan-so.js`), lưới và chú giải, trục thời gian, xếp cột theo giá trị, đường không phân biệt chỉ bằng màu, bảng màu LiteX và màu nhấn, thứ tự slide (bài học từ *Storytelling with Data*; vài ý từ *ui-ux-pro-max*, viết lại) |
+| `giao-dien` | Làm, rà giao diện và mockup theo Design System "LiteX nội bộ" (Mona Sans, một màu xanh, cam báo lỗi, sáng và tối; thay bản "LiteX" cũ từ 18/12/2026), tránh kiểu "trông như AI làm", kiểm trên ảnh chụp thật sáng và tối, kể cả với bộ dữ liệu xấu có thật; trang danh sách, hộp xác nhận, biểu mẫu, bộ lọc trên URL, ô chưa lưu (một số ý lấy từ *ui-ux-pro-max* và *impeccable*, viết lại) (`TOKENS.md`: token, màu theo nghĩa, chữ, thành phần, màn mẫu, bảng đổi từ bản cũ) |
+| `bieu-do` | Biểu đồ, thẻ số, bảng số: ý chính trước khi vẽ, chọn dạng và thành phần (`ChartFrame`, `LineChart`, `BarList`, `Metric`), tiêu đề, nhãn số và vạch mục tiêu (`nhan-so.js`, vạch màu `amber`), lưới và chú giải, trục thời gian, xếp cột theo giá trị, đường không phân biệt chỉ bằng màu, bảng màu `chart-1`…`chart-6` của "LiteX nội bộ" qua `chartPalette()` và màu nhấn, thứ tự slide (bài học từ *Storytelling with Data*; vài ý từ *ui-ux-pro-max*, viết lại) |
 | `so-lieu` | Câu hỏi số liệu, query Doris / Portal BIC / kho: khối "Định nghĩa dùng", xuất file, kiểm trước khi gửi; phân tích sâu ở `PHAN-TICH-SAU.md` |
 | `kho-du-lieu` | Data platform: nguồn → `raw` → dbt `core` / `mart` → danh mục chỉ số; test dbt, backfill |
 | `thiet-ke-he-thong` | Thay đổi lớn (nguồn, app, khu kho, trang đối tác, API, server): bản thiết kế một trang, rồi ghi `kien-truc.md` |
@@ -39,10 +39,12 @@ file `CLAUDE.md` của mọi repo đã nạp: eval cho thấy skill đó không 
 
 ### Skill chép từ nguồn ngoài
 
-13 skill của [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), chép nguyên từ `LiteX_DoiSoat/.claude/skills/`
-(28/11/2026; khớp bản gốc ngày 27/11/2026). `code-review` của bộ đó đặt tên `mp-code-review` để không trùng skill có
-sẵn của Claude Code. `pr/CREDITS.md` ghi nguồn phần Summary của skill `pr`. `writing-for-agents` (cùng nguồn, MIT) chép
-nguyên từ mattpocock/skills ngày 28/11/2026, bỏ thư mục `agents/` (cấu hình cho công cụ khác).
+14 skill của [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), chép nguyên (lần đầu 28/11/2026 từ
+`LiteX_DoiSoat/.claude/skills/`; cập nhật 18/12/2026 theo bản gốc commit `61703f8` ngày 17/12/2026, nay nằm ở
+`skills/engineering/` và `skills/productivity/` của nguồn). `code-review` của bộ đó đặt tên `mp-code-review` để không trùng
+skill có sẵn của Claude Code (cả chỗ `tdd`, `implement` nhắc tới nó). `pr/CREDITS.md` ghi nguồn phần Summary của skill
+`pr`. Bỏ thư mục `agents/` (`openai.yaml`, cấu hình cho Codex) mà nguồn có ở mọi skill. Skill nhắc `triage`, `wayfinder`
+cùng nguồn, hai skill này không có trong plugin.
 
 | Skill | Dùng khi |
 |---|---|
@@ -60,8 +62,8 @@ nguyên từ mattpocock/skills ngày 28/11/2026, bỏ thư mục `agents/` (cấ
 | `writing-for-agents` | Viết hoặc sửa skill, `CLAUDE.md` |
 
 `web-typography` của [wondelai/skills](https://github.com/wondelai/skills) (MIT, bản 1.5.0 trong frontmatter) chép nguyên
-`SKILL.md` và `references/` ngày 30/11/2026, kèm `LICENSE` của nguồn. Giao diện app LiteX vẫn theo `giao-dien`
-(`TOKENS.md`, mục "Chữ": Outfit, Quicksand, cỡ chữ, không dùng weight 600), khác với ví dụ trong skill này; skill dùng
+`SKILL.md` và `references/` ngày 30/11/2026, kèm `LICENSE` của nguồn; so lại ngày 18/12/2026 (commit `436074a`), không đổi. Giao diện app LiteX vẫn theo `giao-dien`
+(`TOKENS.md`, mục "Chữ": Mona Sans, thang cỡ chữ của Design System "LiteX nội bộ"), khác với ví dụ trong skill này; skill dùng
 cho nguyên tắc chung (độ dài dòng, line-height, thang cỡ, nạp font). Skill nhắc `refactoring-ui`, `top-design` cùng
 nguồn, hai skill này không có trong plugin.
 
@@ -70,8 +72,9 @@ nguồn, hai skill này không có trong plugin.
 | `web-typography` | Chọn, ghép font; cỡ chữ, line-height, độ dài dòng, thang tiêu đề; chữ co theo màn (`clamp()`); nạp web font (`font-display`, subset, variable font) |
 
 `figma-local-bridge` chép nguyên thư mục `skills/figma-local-bridge/` của
-[deniahc566/FigmaMCP-LocalBridge](https://github.com/deniahc566/FigmaMCP-LocalBridge) (MIT, bridge bản 0.2.0) ngày
-01/12/2026, kèm `LICENSE` của repo đó. Bản gốc ở repo bridge: sửa ở đó trước rồi chép lại sang đây. Phần A (guideline
+[deniahc566/FigmaMCP-LocalBridge](https://github.com/deniahc566/FigmaMCP-LocalBridge) (MIT; cập nhật 18/12/2026 theo
+commit `0df498c` ngày 02/12/2026: bridge 0.4.0, plugin Figma 0.3.0, thêm `figma_local_use_figma_batch`), kèm `LICENSE` của
+repo đó. Bản gốc ở repo bridge: sửa ở đó trước rồi chép lại sang đây. Phần A (guideline
 UI/UX: quy trình, layout, chữ, màu, component, thư viện pattern, luồng, chữ trên giao diện, accessibility, chuyển động,
 design system, bàn giao, checklist rà soát) dùng được ở mọi phiên. Phần B (dựng trong Figma) cần MCP server
 `figma-local` và plugin "Figma MCP Bridge" chạy trong Figma desktop, nên chỉ chạy được trên laptop. Mục B7 "Project
@@ -83,13 +86,16 @@ theo `giao-dien`.
 | `figma-local-bridge` | Thiết kế, sửa, rà màn hình và luồng trong Figma qua tool `figma_local_*`: guideline UI/UX (pattern, component, chữ, accessibility, định dạng và quy định Việt Nam) và quy tắc dựng bằng Plugin API |
 
 `design-taste-frontend` (thư mục `taste-skill/`) chép nguyên `skills/taste-skill/` của
-[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT, bản 2.5.1, commit `952435f` ngày 27/11/2026), kèm
-`LICENSE` của nguồn. Ảnh mẫu trong `assets/` có giấy phép riêng (Unsplash License và các giấy phép Creative Commons), ghi trong các file credits đi
-kèm; trang dùng ảnh đó phải ghi nguồn ở chân trang như skill dặn. Skill dành cho website giới thiệu, landing page (có
-hero, ảnh, hiệu ứng), cần Node 22+ và Chrome hoặc Edge để kiểm trên trình duyệt thật. Skill có Stop hook chạy
-`scripts/gate.mjs`: hook chỉ chặn kết thúc lượt khi thư mục đang làm có `.taste-skill/build.json` (một bản dựng do skill
-mở), không có thì cho qua ngay. Màn làm việc của app LiteX (claims, Đối soát, cổng, Analytics) vẫn theo `giao-dien`:
-không hero, bảng thay vì lưới thẻ. Máy đã cài riêng skill này ở `~/.claude/skills/design-taste-frontend` thì bỏ bản đó để
+[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT; cập nhật 18/12/2026 lên bản 2.6.0, commit `bada7b7`
+ngày 17/12/2026, trước là 2.5.1 commit `952435f`), kèm `LICENSE` của nguồn. Bản 2.6 viết lại `SKILL.md` (quy trình 2.5 ở
+`references/kit.md`), thêm `subskills/`, `tools/`, font OFL và thư viện ảnh lớn: thư mục nặng khoảng 122 MB (ảnh 66 MB).
+Ảnh mẫu trong `assets/` có giấy phép riêng (Unsplash License, CC0, Public Domain Mark; bản gốc đã bỏ ảnh CC BY), ghi trong
+các file credits đi kèm; trang dùng ảnh đó phải ghi nguồn ở chân trang như skill dặn. Skill dành cho website giới thiệu,
+landing page (có hero, ảnh, hiệu ứng), cần Node 22+ và Chrome hoặc Edge để kiểm trên trình duyệt thật. Skill có Stop hook
+chạy `scripts/gate.mjs`: hook chỉ chặn kết thúc lượt khi có bản dựng do skill mở (`.taste-skill/build.json` ở thư mục đang
+làm hoặc một, hai cấp dưới, hoặc `.taste-skill/gate.json` còn vòng mở), không có thì cho qua ngay. Từ 2.6 mô tả skill nói
+cả "web dashboards", nên dễ tự bật trên màn app LiteX; màn làm việc và dashboard của app LiteX (claims, Đối soát, cổng,
+Analytics) vẫn theo `giao-dien` (mô tả của `giao-dien` nói rõ điều này): không hero, bảng thay vì lưới thẻ. Máy đã cài riêng skill này ở `~/.claude/skills/design-taste-frontend` thì bỏ bản đó để
 khỏi có hai bản.
 
 | Skill | Dùng khi |
@@ -163,6 +169,12 @@ Tình huống `figma-*` (tag `figma`) chấm `figma-local-bridge` chỉ bằng c
 `giao-dien-mock` và `giao-dien-ra-soat` có thêm grader `khong-taste`: `design-taste-frontend` không được bật trên màn app
 LiteX. Máy đã cài skill nào làm skill cá nhân (ví dụ `~/.claude/skills/design-taste-frontend`) thì nhánh không plugin có
 thể vẫn thấy skill đó, nên chênh lệch điểm nhỏ đi.
+
+Từ 18/12/2026 `giao-dien-mock`, `giao-dien-ra-soat` và `bieu-do-ra-soat` chấm theo Design System "LiteX nội bộ": font
+Mona Sans và token mới (`khong-ban-cu` bắt Outfit, `--brand-600`, `--gradient-brand`), một nút chính và lưới thẻ chấm
+bằng judge (lớp `.lx-btn` của nút chính không có chữ `primary`, `.lx-metrics` là lưới thẻ số hợp lệ), màn rà soát có 14
+lỗi và hai chỗ không được bắt nhầm (nút chính xanh đặc hình viên thuốc, chip lỗi màu cam), màu dãy đầu `#0A66E8`. Điểm
+trước ngày này không so được với sau.
 
 `giao-dien-bang-du-lieu-xau` cho Claude làm màn bảng hồ sơ từ `schema.sql` và dữ liệu mẫu chỉ có ca đẹp, rồi chấm code
 có chịu được dữ liệu thật không (ô trống, trạng thái ngoài dữ liệu mẫu, tiền hàng tỷ, dấu `<`, danh sách rỗng). Kết quả

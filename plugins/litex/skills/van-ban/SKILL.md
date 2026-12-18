@@ -63,6 +63,9 @@ Chữ trên giao diện các app LiteX (chốt 26/11/2026, PO, khi rà giao di�
 - Câu lỗi nói chuyện gì xảy ra và làm gì tiếp, không chép dòng dữ liệu vào câu lỗi.
 - Hai quy tắc chốt ngày 26/11/2026 ở cuối §4 (mục "Vận hành và PO" ở trên): "Agent" cho Claude, "Hệ thống" cho code tự
   chạy; không dùng dấu "·".
+- Phần còn lại của chữ trên app (nút trong hộp xác nhận lặp lại việc, toast ở thì đã xong, số và tiền kiểu Việt Nam, ngày
+  giờ, "Dữ liệu minh họa", `Placeholder` "LiteX bổ sung" cho thông tin chưa có nguồn, ai làm bước nào giữa LiteX và nhà
+  bảo hiểm): mục "Chữ trên giao diện" của Design System "LiteX nội bộ" (link ở skill `giao-dien`).
 
 ## Word, Excel, slide
 
