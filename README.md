@@ -44,7 +44,8 @@ file `CLAUDE.md` của mọi repo đã nạp: eval cho thấy skill đó không 
 `skills/engineering/` và `skills/productivity/` của nguồn). `code-review` của bộ đó đặt tên `mp-code-review` để không trùng
 skill có sẵn của Claude Code (cả chỗ `tdd`, `implement` nhắc tới nó). `pr/CREDITS.md` ghi nguồn phần Summary của skill
 `pr`. Bỏ thư mục `agents/` (`openai.yaml`, cấu hình cho Codex) mà nguồn có ở mọi skill. Skill nhắc `triage`, `wayfinder`
-cùng nguồn, hai skill này không có trong plugin.
+cùng nguồn, hai skill này không có trong plugin. `pr`, `diagnosing-bugs`, `improve-codebase-architecture` có thêm dòng
+`effort` trong frontmatter (20/12/2026, mục "Effort" dưới), ngoài dòng đó giữ nguyên.
 
 | Skill | Dùng khi |
 |---|---|
@@ -111,6 +112,19 @@ khỏi có hai bản.
 | Thay đổi hệ thống, nguồn dữ liệu mới | `thiet-ke-he-thong` → `kho-du-lieu` (nếu vào kho) → `to-tickets` → `implement` → `ship` |
 | Câu hỏi số liệu | `so-lieu` → `bieu-do` khi cần hình → `van-ban` khi gửi đi |
 | Dự án nhiều tuần | `grill-with-docs` → `to-spec` → `to-tickets` → `implement` từng ticket → `mp-code-review` → `ship` |
+
+### Effort
+
+Năm skill tự đặt `effort` trong frontmatter (20/12/2026). Mức này chỉ áp cho lượt chạy skill, lượt sau trở về mức của
+phiên. Biến môi trường `CLAUDE_CODE_EFFORT_LEVEL` thắng mức của skill.
+
+| Effort | Skill | Vì sao |
+|---|---|---|
+| `low` | `pr`, `ship` | Làm theo bước có sẵn, ít phải suy luận |
+| `high` | `thiet-ke-he-thong`, `diagnosing-bugs`, `improve-codebase-architecture` | Suy luận sai thì tốn nhiều lượt sửa hơn tiền nghĩ kỹ |
+
+Skill khác dùng mức của phiên. `van-ban` không đặt vì dùng cho cả tin Telegram lẫn tài liệu gửi đối tác. Không skill nào
+đặt `model`: khi người dùng gõ `/tên-skill`, model đổi cho lượt đó và Claude phải đọc lại cả phiên trên model mới.
 
 ## Cài
 
