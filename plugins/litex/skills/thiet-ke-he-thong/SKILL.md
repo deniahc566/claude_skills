@@ -1,6 +1,7 @@
 ---
 name: thiet-ke-he-thong
 description: "Thiết kế hoặc rà một thay đổi hệ thống LiteX trước khi code: thêm nguồn dữ liệu, app mới, khu mới trong kho, trang mở cho đối tác, API giữa hai app, việc theo lịch, thay đổi server hay cổng. Ra một bản thiết kế một trang để người dùng duyệt, rồi ghi quyết định vào kien-truc.md."
+effort: high
 ---
 
 # Thiết kế hệ thống LiteX

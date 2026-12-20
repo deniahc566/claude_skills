@@ -1,6 +1,7 @@
 ---
 name: ship
 description: Merge một PR rồi theo nó tới khi chạy trên server LiteX và báo kết quả deploy. Dùng khi người dùng nói "merge", "oke merge", "ship", hoặc hỏi deploy xong chưa, đã lên server chưa.
+effort: low
 ---
 
 # Ship: merge và theo deploy
