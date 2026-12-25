@@ -27,7 +27,7 @@ ví dụ và demo dùng người giả. Từ dùng theo `docs/litex/glossary.md`
 
 ## Vận hành và PO
 
-Chép nguyên văn `nghiep-vu.md` §4 ngày 28/11/2026 (gồm quy tắc chữ trên giao diện chốt 26/11/2026) (bản gốc ở `docs/litex/nghiep-vu.md`, nguồn `litex-server/context/`;
+Chép nguyên văn `nghiep-vu.md` §4 ngày 25/12/2026 (bản gốc ở `docs/litex/nghiep-vu.md`, nguồn `litex-server/context/`;
 bản gốc khác bản dưới thì theo bản gốc, rồi chép lại). Màu mức độ ứng với token: skill `giao-dien`, TOKENS.md mục "Màu
 theo nghĩa".
 
@@ -40,14 +40,32 @@ theo nghĩa".
 - Không giao việc cho người/nhóm trong thân email, không có mục "câu hỏi cho đối tác"; việc chờ xác nhận ghi ngắn trong ô
   sản phẩm của bảng.
 - Màu: mỗi màu một nghĩa, có chữ trong ô màu — đỏ đậm = xử lý ngay, đỏ nhạt = cần kiểm tra, vàng = theo dõi, xanh =
-  chờ xác nhận; không tô xám.
+  chờ xác nhận; không tô xám. Trên email và mọi webapp; đây là ngoại lệ duy nhất của Design System "LiteX nội bộ"
+  (Design System không dùng đỏ; PO 18/12/2026 giữ đỏ vì người đọc đã quen nhận mức theo màu này).
 - Tên sản phẩm luôn theo `schema.md` §5.2, dạng "<tên> – <kênh>"; không dùng tên thương mại của kênh.
+
+Từ dùng chung cho mọi app, email, trang báo cáo (nhà bảo hiểm, kênh bán, phí đã thu, hạn xử lý…): `glossary.md`.
 
 Chữ trên giao diện các app LiteX (chốt 26/11/2026, PO, khi rà giao diện litex-claims):
 
 - Ai làm việc gì: "Agent" khi là Claude, "Hệ thống" khi là code tự chạy, tên người khi là người. Không viết "Claude"
   trên giao diện.
 - Không dùng dấu "·" để tách ý: xuống dòng hoặc dấu phẩy. Màn cũ còn "·" thì sửa khi đụng tới màn đó.
+- Tiêu đề, nhãn không viết dạng câu hỏi (PO 25/12/2026, theo ASD-STE100): gọi thẳng tên, câu ngắn, mỗi câu một ý, mỗi
+  khái niệm một từ. "Thời hạn khách chọn mua", không phải "Khách chọn mua mấy năm?". Hộp xác nhận giữ dạng hỏi ("Xóa trang
+  này?").
+
+Chữ không giống AI viết (PO 25/12/2026), cho giao diện, Hướng dẫn, câu lỗi, email. Đọc từng câu và tự hỏi: một nhân viên
+có nói câu này với đồng nghiệp ngồi cạnh không.
+
+- Viết đủ câu: có chủ ngữ, có "thì, nếu, vì, nên". Không dán hai vế bằng ":" hay ";". Dấu ":" chỉ để mở một danh sách.
+- Ngoặc đơn chỉ cho tên viết tắt hoặc ví dụ rất ngắn. Điều trong ngoặc quan trọng thì viết thành câu, không thì bỏ.
+- Chữ đậm chỉ cho tên nút, tên menu người đọc phải bấm. Không mở ý nào cũng bằng "**Chữ đậm**: …".
+- Nói thẳng điều cần nói. Bỏ kiểu "X, không phải Y", câu trấn an ("số khác vẫn đúng"), câu kể việc hệ thống tự làm mà
+  người đọc không làm khác đi.
+- Cách hay gặp viết trước, trường hợp hiếm để cuối hoặc bỏ. Mục dài thì cắt ý, không nén chữ.
+- Câu lỗi nói cái gì hỏng và làm gì tiếp, không "Vui lòng", "Rất tiếc", "Đã xảy ra lỗi", không chép mã, tên hàm.
+- Không áp dụng cho thư gửi khách, chứng từ, biên bản, quy định chương trình: giữ đúng bản đã duyệt.
 
 ## Đối tác
 
@@ -62,8 +80,7 @@ Chữ trên giao diện các app LiteX (chốt 26/11/2026, PO, khi rà giao di�
 - Mỗi dòng của bảng chỉ có dữ liệu và trạng thái (chip ngắn); bỏ cột "kết luận" từng dòng. Một câu kết luận cho cả bảng
   khi bảng chưa tự nói ra.
 - Câu lỗi nói chuyện gì xảy ra và làm gì tiếp, không chép dòng dữ liệu vào câu lỗi.
-- Hai quy tắc chốt ngày 26/11/2026 ở cuối §4 (mục "Vận hành và PO" ở trên): "Agent" cho Claude, "Hệ thống" cho code tự
-  chạy; không dùng dấu "·".
+- Các quy tắc chữ trên giao diện và chữ không giống AI viết ở cuối §4 (mục "Vận hành và PO" ở trên).
 - Phần còn lại của chữ trên app (nút trong hộp xác nhận lặp lại việc, toast ở thì đã xong, số và tiền kiểu Việt Nam, ngày
   giờ, "Dữ liệu minh họa", `Placeholder` "LiteX bổ sung" cho thông tin chưa có nguồn, ai làm bước nào giữa LiteX và nhà
   bảo hiểm): mục "Chữ trên giao diện" của Design System "LiteX nội bộ" (link ở skill `giao-dien`).
