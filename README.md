@@ -32,7 +32,7 @@ hay địa chỉ.
 | `so-lieu` | Câu hỏi số liệu, query Doris / Portal BIC / kho: khối "Định nghĩa dùng", xuất file, kiểm trước khi gửi; phân tích sâu ở `PHAN-TICH-SAU.md` |
 | `kho-du-lieu` | Data platform: nguồn → `raw` → dbt `core` / `mart` → danh mục chỉ số; test dbt, backfill |
 | `thiet-ke-he-thong` | Thay đổi lớn (nguồn, app, khu kho, trang đối tác, API, server): bản thiết kế một trang, rồi ghi `kien-truc.md` |
-| `van-ban` | Email, báo cáo, Word, Excel, slide, chữ trên giao diện: quy tắc theo người đọc; Vận hành và PO theo `nghiep-vu.md` §4 (chép nguyên văn trong skill, vì phiên trên laptop thường không có `docs/litex/`; bản gốc đổi thì chép lại) |
+| `van-ban` | Email, báo cáo, Word, Excel, slide, chữ trên giao diện: quy tắc theo người đọc, từ dùng theo glossary chung; Vận hành và PO theo `nghiep-vu.md` §4 (chép nguyên văn trong skill, vì phiên trên laptop thường không có `docs/litex/`; bản gốc đổi thì chép lại) |
 
 Quy tắc viết code riêng LiteX (trước là skill `viet-code`) nằm ở `litex-server/context/he-thong.md` mục "Viết code",
 file `CLAUDE.md` của mọi repo đã nạp: eval cho thấy skill đó không tự bật khi sửa code thường (28/11/2026).

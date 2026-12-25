@@ -13,8 +13,8 @@ hoặc ghi "chưa biết" kèm câu hỏi.
 ## 1. Đọc trước
 
 - `docs/litex/kien-truc.md`: bốn lớp (nguồn, dataflow, kho, dùng), mục "Đã chốt" có ngày, mục "Đề xuất, chưa chốt".
-- `docs/litex/he-thong.md`: repo, cổng, nguồn dữ liệu và nơi giữ thông tin đăng nhập, đường đi của một thay đổi, Claude
-  chạy ở đâu.
+- `docs/litex/he-thong.md`: các repo, đường đi của một thay đổi, Claude chạy ở đâu.
+- `docs/litex/he-thong-chi-tiet.md`: app làm gì, cổng, API nội bộ, nguồn dữ liệu và nơi giữ thông tin đăng nhập, server.
 - Repo liên quan: `CLAUDE.md`, `docs/adr/`, `docs/kien-truc.md` nếu có.
 
 ## 2. Đối chiếu quyết định đã chốt
@@ -51,7 +51,8 @@ Thay đổi đưa dữ liệu khách ra ngoài, mở cổng hay trang mới, th�
 ## 5. Sau khi người dùng duyệt
 
 - Quyết định chạm nhiều app hoặc cả hệ thống: ghi vào `context/kien-truc.md` của litex-server, mục "Đã chốt", kèm ngày;
-  repo, cổng, nguồn mới ghi vào `context/he-thong.md` cùng `apps.conf` và README "On the server". PR vào litex-server;
+  repo, cổng, nguồn mới ghi vào `context/he-thong-chi-tiet.md` (repo mới thêm cả dòng trong bảng của `he-thong.md`) cùng
+  `apps.conf` và README "On the server". PR vào litex-server;
   sync sang các repo app chạy trên laptop (phiên cloud ghi trong PR là sync còn phải chạy).
 - Quyết định chỉ của một app: ADR trong `docs/adr/` của app đó (định dạng của skill `domain-modeling`) hoặc `CLAUDE.md`
   của app.

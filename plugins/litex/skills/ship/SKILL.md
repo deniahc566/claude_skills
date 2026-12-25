@@ -9,8 +9,9 @@ effort: low
 Việc chỉ **xong** khi biết kết quả deploy: thành công, thành công nhưng cần làm tay, lỗi kèm lý do, hoặc nói rõ chưa
 đọc được trạng thái. Câu "server tự deploy sau khoảng 2 phút" chưa phải kết quả.
 
-Đọc trước `docs/litex/he-thong.md`, mục "Đường đi của một thay đổi": tên trạng thái deploy, repo nào tự deploy, lệnh cập
-nhật, cách chạy lại deploy. Ở litex-server, file đó là `context/he-thong.md`.
+Đọc trước `docs/litex/he-thong.md`, mục "Đường đi của một thay đổi": tên trạng thái deploy, repo nào tự deploy, cách
+chạy lại deploy; lệnh cập nhật và log của từng repo ở `docs/litex/he-thong-chi-tiet.md`, mục "Deploy từng repo". Ở
+litex-server, hai file đó nằm trong `context/`.
 
 PR đã merge (người dùng chỉ hỏi deploy xong chưa): lấy SHA commit merge trên `main`, sang thẳng bước 3.
 

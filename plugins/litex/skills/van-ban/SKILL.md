@@ -22,7 +22,8 @@ Người đọc cần biết chuyện gì xảy ra và làm gì tiếp, đọc m
 
 Với mọi người đọc: tên sản phẩm trong số liệu và báo cáo là "<tên> – <kênh>" (`schema.md` §5.2), bảng tên thương mại ở
 `he-thong.md` để hiểu khi khách, đối tác dùng tên đó; thông tin khách (tên, CCCD, SĐT, số tài khoản) chỉ khi văn bản cần,
-ví dụ và demo dùng người giả.
+ví dụ và demo dùng người giả. Từ dùng theo `docs/litex/glossary.md` (một việc một từ ở mọi app, có bảng từ cần tránh):
+đọc trước khi viết hay sửa chữ trên app, email, báo cáo; từ mới thêm vào bản gốc ở litex-server `context/glossary.md`.
 
 ## Vận hành và PO
 
