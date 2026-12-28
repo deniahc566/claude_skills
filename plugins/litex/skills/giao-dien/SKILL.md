@@ -32,15 +32,20 @@ Nhân viên dùng các app này cả ngày để làm việc: màn hình cần r
 ## Bố cục
 
 1. Mỗi màn một việc chính và một nút chính (`Button` mặc định, `.lx-btn`); các nút khác `ghost` hoặc `quiet`. Không đặt
-   hai nút xanh đặc cạnh nhau. Màn chi tiết: thao tác phụ gom vào `Menu` "Thao tác", thao tác khó hoàn tác cuối menu.
+   hai nút xanh đặc cạnh nhau. Nút trong dòng bảng là `quiet` (chữ, không viền). Màn chi tiết: thao tác phụ gom vào
+   `Menu` "Thao tác", thao tác khó hoàn tác cuối menu.
 2. Mỗi màn một thứ lớn nhất (con số hoặc bảng chính). Làm mờ ảnh chụp vẫn thấy thứ tự đọc.
 3. Khung: `AppShell` (thanh trên 64px, cột điều hướng 232px) và `PageHeader` (tên trang, một dòng phụ nói phạm vi hoặc
    giờ cập nhật, nút). Vùng nội dung chia bằng `Columns`; dưới 1100px thành một cột, thứ quan trọng nhất đặt trước trong
-   code.
-4. Khoảng cách theo `space-*`, trong nhóm hẹp hơn giữa các nhóm; lớp chồng chỉ `z-*`; thời lượng `duration-*`.
+   code. Các trang cùng nhóm của một báo cáo (Tổng quan, Hàng đợi hồ sơ) là `Tabs` gạch chân, kể cả khi mỗi tab một địa
+   chỉ riêng.
+4. Khoảng cách theo `space-*`, trong nhóm hẹp hơn giữa các nhóm; lớp chồng chỉ `z-*`; thời lượng `duration-*`. Bo góc
+   theo vai (PO 22/12/2026): tròn hai đầu chỉ cho nút hành động; ô nhập, ô chọn, bộ lọc bo 10px; nhãn trạng thái bo 6px
+   (TOKENS.md, mục "Khoảng cách, bo góc").
 5. Trang danh sách, từ trên xuống: `PageHeader`, `CountTile.Group` (việc cần làm ngay, bấm để lọc), `Toolbar` (tối đa 5
-   ô), `ActiveFilters`, `DataTable`, `Pagination` (50 dòng một trang). Lọc áp ngay khi chọn, không có nút "Lọc"; đổi bộ
-   lọc thì về trang 1 và bỏ chọn. Bảng xếp theo việc cần làm trước (quá hạn lên đầu).
+   ô), `ActiveFilters`, `DataTable`, `Pagination` (50 dòng một trang). Bộ lọc trông như ô chọn: cùng bo, cùng viền 1,5px,
+   có mũi tên xuống. Bộ lọc đang bật là chip `.lx-chip` kèm icon `close`, không mượn lớp `.lx-btn`. Lọc áp ngay khi chọn,
+   không có nút "Lọc"; đổi bộ lọc thì về trang 1 và bỏ chọn. Bảng xếp theo việc cần làm trước (quá hạn lên đầu).
 6. Dữ liệu nhiều dòng là bảng (`DataTable`): cột số canh phải với `.lx-num`, tiêu đề dính, đơn vị ở tiêu đề cột ("Phí
    (đ)"), trạng thái ở cột `Pill`, không tô màu cả dòng. Thẻ (`Card`) cho một đối tượng hoặc một nhóm điều khiển. Menu,
    lịch mở từ một dòng của bảng dùng `Menu`, `DatePicker` của Design System hoặc `position: fixed`, thuộc tính `popover`:
@@ -67,7 +72,8 @@ Nhân viên dùng các app này cả ngày để làm việc: màn hình cần r
 | Dấu hiệu | Làm thay |
 |---|---|
 | Gradient, quầng sáng khắp nơi (kể cả nút chính, chip trạng thái, chữ tiêu đề) | Gradient chỉ trong logo và `LightField`; mọi chỗ khác màu đặc. Quầng `halo-now` chỉ quanh bước đang làm của `Steps` |
-| Emoji làm icon, icon tô đặc, trộn bộ icon | Bộ `Icon` của Design System (nét 1.75, lưới 24px, `currentColor`); icon mới vẽ cùng lưới và nét |
+| Nút, bộ lọc, tab, nhãn trạng thái đều hình viên thuốc | Viên thuốc chỉ cho nút hành động; thứ khác bo theo vai (TOKENS.md, mục "Khoảng cách, bo góc") |
+| Emoji hoặc ký tự (✕, ✓) làm icon, icon tô đặc, trộn bộ icon | Bộ `Icon` của Design System (nét 1.75, lưới 24px, `currentColor`); icon mới vẽ cùng lưới và nét |
 | Lưới thẻ giống hệt nhau, mọi thứ canh giữa | `DataTable` hoặc danh sách canh trái, một khối nổi bật |
 | Hero, khẩu hiệu, đoạn giới thiệu trên màn làm việc | `PageHeader` với tên trang và nút chính; giải thích sang trang Hướng dẫn. `LightField` chỉ ở màn đăng nhập, chào, chờ khởi động |
 | Font hệ thống, Inter, font thiếu dấu tiếng Việt, font mono cho mã | Mona Sans, tiêu đề kéo rộng `wdth` 118; mã dùng `.lx-num` (TOKENS.md, mục "Chữ") |
