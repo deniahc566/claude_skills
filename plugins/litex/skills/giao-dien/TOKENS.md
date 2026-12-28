@@ -1,6 +1,6 @@
 # LiteX nội bộ: token và thành phần
 
-Tóm tắt Design System "LiteX nội bộ" (bản gốc trên claude.ai, link trong `SKILL.md`), bản ngày 15/12/2026. Khác nhau thì
+Tóm tắt Design System "LiteX nội bộ" (bản gốc trên claude.ai, link trong `SKILL.md`), bản ngày 22/12/2026. Khác nhau thì
 theo bản gốc, rồi sửa file này. Tên token trong CSS là `--<tên>` (`--blue`, `--space-4`); lớp của thành phần có tiền tố
 `lx-` (`bundle.css`).
 
@@ -75,8 +75,7 @@ Màu trạng thái luôn đi kèm chữ hoặc icon, không bao giờ là cách 
 ## Khoảng cách, bo góc, kích thước, lớp chồng, chuyển động
 
 - `space-1` 4, `space-2` 8, `space-3` 12, `space-4` 16, `space-5` 20, `space-6` 24, `space-8` 32, `space-12` 48 px.
-- `radius-s` 10px (ô nhập, ô chọn, nút icon vuông, khung bảng), `radius-m` 16px (thẻ, thẻ số, thông báo, toast),
-  `radius-l` 24px (hộp thoại, trợ lý, `LightField`), `radius-pill` (mọi nút, chip, chip trạng thái, tab dạng viên).
+- Bo góc: bảng theo vai cuối mục này.
 - `control` 40px (nút, ô nhập), `control-sm` 32px (trong bảng, thẻ), `control-lg` 48px (đăng nhập, điện thoại),
   `control-cell` 34px (ô nhập trong ô bảng), `row` 44px (36px ở bảng dày), `topbar` 64px, `sidenav` 232px. Icon
   `icon-sm` 16, `icon-md` 18, `icon-lg` 20, `icon-xl` 24px.
@@ -91,6 +90,18 @@ Màu trạng thái luôn đi kèm chữ hoặc icon, không bao giờ là cách 
   lịch của `DatePicker`; `halo-now` chỉ quanh bước đang làm của `Steps`.
 - `opacity-disabled` 0.45 (luôn kèm lý do thấy được), `opacity-area` 0.08 (vùng tô dưới đường).
 
+Bo góc theo vai (PO 22/12/2026), để nhìn hình là biết cái nào bấm để làm:
+
+| Token | Dùng cho |
+|---|---|
+| `radius-pill` 999px | Chỉ nút hành động (`Button` mọi biến thể, cả nút chỉ có icon). Ngoài ra số đếm nhỏ, tên người dùng kèm ảnh, thanh tiến độ: chúng không phải nút, ô hay nhãn |
+| `radius-xs` 6px | Nhãn trạng thái (`Pill`), tag, ô đánh dấu, `Placeholder`, dòng mở của `Details` |
+| `radius-s` 10px | Ô nhập, ô chọn, ô ngày, ô hỏi trợ lý, chip lọc và chip gợi ý (viền 1,5px như ô chọn), mục điều hướng, mục menu, khung bảng |
+| `radius-m` 16px | Thẻ, thẻ số, thông báo, toast, khung `Menu` và lịch |
+| `radius-l` 24px | Hộp thoại, trợ lý, `LightField` |
+
+App đã chép bản trước 22/12/2026 còn chip, nhãn trạng thái, ô hỏi trợ lý tròn hai đầu: chép lại theo bảng này.
+
 ## Thành phần
 
 Tên React trong `window.LiteX` (`bundle.js`), lớp CSS trong `bundle.css`. Cách dùng, prop, bàn phím: `components/<Tên>/README.md`
@@ -98,7 +109,7 @@ của Design System.
 
 | Nhóm | Thành phần |
 |---|---|
-| Khung | `AppShell` (thanh trên, cột điều hướng; dưới 900px menu ba gạch), `PageHeader` (đường dẫn, tên trang, một dòng phụ, nút), `Columns` (`main-side` 2:1, `even`, `side` cột phụ 360px), `Tabs` |
+| Khung | `AppShell` (thanh trên, cột điều hướng; dưới 900px menu ba gạch), `PageHeader` (đường dẫn, tên trang, một dòng phụ, nút), `Columns` (`main-side` 2:1, `even`, `side` cột phụ 360px), `Tabs` (gạch chân; cả cho các trang cùng nhóm) |
 | Nút, nhập | `Button` (`primary` mặc định, `ghost`, `quiet`, `danger`, `light`; `busy`; cỡ `sm` `md` `lg`), `Field` (`input`, `select`, `textarea`; `hint`, `error`, `numeric`), `Check`, `Chip`, `DatePicker` (gõ `dd/mm/yyyy`, khoảng ngày), `MonthPicker`, `CellInput` (ô nhập trong bảng), `Menu`, `CopyText` |
 | Dữ liệu | `DataTable` (`caption`, `numeric`, `code`, `selectable`, `dense`, `maxHeight`), `Pagination` (50 dòng), `Toolbar` (tối đa 5 ô lọc), `ActiveFilters`, `CountTile.Group` (ô đếm bấm để lọc), `Metric`, `Stats`, `Details`, `Timeline`, `ConditionList`, `Steps`, `Progress` |
 | Biểu đồ | `ChartFrame`, `LineChart`, `BarList`, hàm `chartPalette()`: skill `bieu-do` |
@@ -132,9 +143,11 @@ App còn token của Design System "LiteX" cũ (Outfit, Quicksand, gradient; ví
 | `--danger`, `--danger-ink` (lỗi, đỏ) | `--orange` (nền `--orange-soft`) |
 | `--gradient-brand`, `--gradient-title`, `--gradient-hot` | Bỏ: nút chính, tiêu đề, thanh tiến trình, thanh đầu dùng màu đặc |
 | Outfit, Quicksand viết hoa, `--font-mono` | Mona Sans; tiêu đề viết hoa chữ đầu, `wdth` 118; mã dùng `.lx-num` |
-| `--radius-md` 10 / `--radius-lg` 20 / `--radius-xl` 30 | `--radius-s` 10 / `--radius-m` 16 (thẻ), `--radius-l` 24 (hộp thoại) / `--radius-pill` |
+| `--radius-md` 10 (nút, ô nhập) | `--radius-pill` (nút), `--radius-s` 10 (ô nhập) |
+| `--radius-lg` 20 (thẻ, bảng, hộp thoại) | `--radius-m` 16 (thẻ), `--radius-s` 10 (khung bảng), `--radius-l` 24 (hộp thoại) |
+| `--radius-xl` 30 (tag), `--radius-full` (chip) | `--radius-xs` 6 (tag, nhãn trạng thái), `--radius-s` 10 (chip lọc) |
 | Nút 48px, nút nhỏ 40px, hàng bảng 36px | `--control` 40, `--control-sm` 32, `--row` 44 |
 | `--ease` `cubic-bezier(.25,.46,.45,.94)` 300ms | `--ease-out`, `--duration-*` |
 | `.btn.primary`, `.btn` | `.lx-btn`, `.lx-btn-ghost` |
-| `.pill.ok/.warn/.err/.brand` (có quầng) | `.lx-pill-done/-attention/-error/-info` (không quầng) |
+| `.pill.ok/.warn/.err/.brand` (có quầng) | `.lx-pill-done/-attention/-error/-info` (không quầng, bo `--radius-xs`) |
 | `.alert.a-ok/...`, `.card`, `.metric`, `table.tbl`, `dialog.dlg`, `.toast` | `.lx-alert-*`, `.lx-card`, `.lx-metric`, `.lx-table` trong `.lx-table-wrap`, `.lx-dialog`, `.lx-toast` |
