@@ -51,7 +51,7 @@ Nhân viên dùng các app này cả ngày để làm việc: màn hình cần r
    lịch mở từ một dòng của bảng dùng `Menu`, `DatePicker` của Design System hoặc `position: fixed`, thuộc tính `popover`:
    `.lx-table-wrap` có `overflow: auto`, thứ gì đặt tuyệt đối bên trong đều bị cắt.
 7. Trạng thái là `Pill` có chữ, tông theo nghĩa (TOKENS.md, mục "Màu theo nghĩa"): xanh lá chỉ cho việc đã xong, cam là
-   lỗi, không dùng đỏ.
+   lỗi, quá hạn. Đỏ chỉ có ở bốn mức cảnh báo (xử lý ngay, cần kiểm tra, theo dõi, chờ xác nhận), cũng ở mục đó.
 8. Việc khó hoàn tác (gửi, xóa, ký, chốt số, hủy hợp đồng) qua `Dialog`: tiêu đề là câu hỏi về đúng việc, hậu quả trong
    một câu, nút an toàn đứng trước, nút chính lặp lại việc kèm người hoặc số lượng ("Gửi thư cho Nguyễn Thị Lan"); xóa,
    hủy dùng `tone: 'danger'` và nút `danger`. Trong lúc gửi, nút ở trạng thái `busy` (khóa, giữ độ rộng, "Đang gửi") để
@@ -88,6 +88,7 @@ Nhân viên dùng các app này cả ngày để làm việc: màn hình cần r
 | `transition: all`, hiệu ứng lặp, nảy, khung xương lấp lánh | `duration-*` trên thuộc tính cụ thể; `Spinner` là chuyển động lặp duy nhất; theo `prefers-reduced-motion` |
 | Số, màu, z-index viết thẳng trong CSS | Token; chưa có thì đề xuất token mới |
 | Dấu "·", mũi tên nối ý; chú thích dưới bảng, "kết luận" từng dòng | Theo skill `van-ban` |
+| Tiêu đề, nhãn dạng câu hỏi; hai vế câu dán bằng ":" hay ";" | Gọi thẳng tên ("Thời hạn khách chọn mua"); tách thành hai câu hoặc nối bằng "nên", "và". Tiêu đề hộp xác nhận giữ dạng hỏi; ":" sau nhãn ("Nguồn: kho dữ liệu, 07:30") thì được |
 
 Có skill `craft` (bộ design-skills trên laptop) thì chạy phần chấm của nó; những chỗ bảng trên giữ nguyên thì không tính
 là lỗi.

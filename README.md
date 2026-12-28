@@ -27,8 +27,8 @@ hay địa chỉ.
 | Skill | Dùng khi |
 |---|---|
 | `ship` | Người dùng nói "merge": merge PR, theo trạng thái deploy tới khi có kết quả, báo nên thử gì |
-| `giao-dien` | Làm, rà giao diện và mockup theo Design System "LiteX nội bộ" (Mona Sans, một màu xanh, cam báo lỗi, sáng và tối; thay bản "LiteX" cũ từ 18/12/2026; bo góc theo vai từ 22/12/2026: viên thuốc chỉ cho nút hành động), tránh kiểu "trông như AI làm", kiểm trên ảnh chụp thật sáng và tối, kể cả với bộ dữ liệu xấu có thật; trang danh sách, hộp xác nhận, biểu mẫu, bộ lọc trên URL, ô chưa lưu (một số ý lấy từ *ui-ux-pro-max* và *impeccable*, viết lại) (`TOKENS.md`: token, màu theo nghĩa, chữ, thành phần, màn mẫu, bảng đổi từ bản cũ) |
-| `bieu-do` | Biểu đồ, thẻ số, bảng số: ý chính trước khi vẽ, chọn dạng và thành phần (`ChartFrame`, `LineChart`, `BarList`, `Metric`), tiêu đề, nhãn số và vạch mục tiêu (`nhan-so.js`, vạch màu `amber`), lưới và chú giải, trục thời gian, xếp cột theo giá trị, đường không phân biệt chỉ bằng màu, bảng màu `chart-1`…`chart-6` của "LiteX nội bộ" qua `chartPalette()` và màu nhấn, thứ tự slide (bài học từ *Storytelling with Data*; vài ý từ *ui-ux-pro-max*, viết lại) |
+| `giao-dien` | Làm, rà giao diện và mockup theo Design System "LiteX nội bộ" (Mona Sans, một màu xanh, cam báo lỗi, sáng và tối; thay bản "LiteX" cũ từ 18/12/2026; bo góc theo vai từ 22/12/2026: viên thuốc chỉ cho nút hành động; đỏ chỉ cho bốn mức cảnh báo), tránh kiểu "trông như AI làm", kiểm trên ảnh chụp thật sáng và tối, kể cả với bộ dữ liệu xấu có thật; trang danh sách, hộp xác nhận, biểu mẫu, bộ lọc trên URL, ô chưa lưu (một số ý lấy từ *ui-ux-pro-max* và *impeccable*, viết lại) (`TOKENS.md`: token, màu theo nghĩa, chữ, thành phần, màn mẫu, bảng đổi từ bản cũ) |
+| `bieu-do` | Biểu đồ, thẻ số, bảng số: ý chính trước khi vẽ, chọn dạng và thành phần (`ChartFrame`, `LineChart`, `BarList`, `Metric`), tiêu đề nói kết luận, nhãn số và vạch mục tiêu (`nhan-so.js`, vạch màu `amber`), lưới và chú giải, trục thời gian, xếp cột theo giá trị, đường không phân biệt chỉ bằng màu, bảng màu `chart-1`…`chart-6` của "LiteX nội bộ" qua `chartPalette()` và màu nhấn, thứ tự slide (bài học từ *Storytelling with Data*; vài ý từ *ui-ux-pro-max*, viết lại) |
 | `so-lieu` | Câu hỏi số liệu, query Doris / Portal BIC / kho: khối "Định nghĩa dùng", xuất file, kiểm trước khi gửi; phân tích sâu ở `PHAN-TICH-SAU.md` |
 | `kho-du-lieu` | Data platform: nguồn → `raw` → dbt `core` / `mart` → danh mục chỉ số; test dbt, backfill |
 | `thiet-ke-he-thong` | Thay đổi lớn (nguồn, app, khu kho, trang đối tác, API, server): bản thiết kế một trang, rồi ghi `kien-truc.md` |
@@ -189,7 +189,8 @@ Mona Sans và token mới (`khong-ban-cu` bắt Outfit, `--brand-600`, `--gradie
 bằng judge (lớp `.lx-btn` của nút chính không có chữ `primary`, `.lx-metrics` là lưới thẻ số hợp lệ), màn rà soát có 14
 lỗi và hai chỗ không được bắt nhầm (nút chính xanh đặc hình viên thuốc, chip lỗi màu cam), màu dãy đầu `#0A66E8`. Điểm
 trước ngày này không so được với sau. Từ bản 1.6.4 (bo góc theo vai) màn rà soát có thêm lỗi thứ 15, nhãn trạng thái
-tròn hai đầu, và `giao-dien-mock` có grader `bo-goc-theo-vai`.
+tròn hai đầu, và `giao-dien-mock` có grader `bo-goc-theo-vai`. Từ bản 1.6.5 `giao-dien-mock` có thêm `qua-han-mau-cam`
+(đỏ chỉ cho bốn mức cảnh báo) và `bieu-do-ra-soat` có thêm `tieu-de-khong-hoi`.
 
 `giao-dien-bang-du-lieu-xau` cho Claude làm màn bảng hồ sơ từ `schema.sql` và dữ liệu mẫu chỉ có ca đẹp, rồi chấm code
 có chịu được dữ liệu thật không (ô trống, trạng thái ngoài dữ liệu mẫu, tiền hàng tỷ, dấu `<`, danh sách rỗng). Kết quả

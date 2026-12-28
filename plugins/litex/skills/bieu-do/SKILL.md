@@ -45,8 +45,8 @@ trong một `Card` không tiêu đề.
 
 ## Chữ trên biểu đồ
 
-- Tiêu đề nói **kết luận** (hình gửi đi: câu ý chính rút gọn) hoặc câu hỏi biểu đồ trả lời ("Tỷ lệ thu phí đúng ngày
-  dưới mục tiêu 3 ngày liền"), không chỉ tên chỉ số.
+- Tiêu đề nói **kết luận** (hình gửi đi: câu ý chính rút gọn): "Tỷ lệ thu phí đúng ngày dưới mục tiêu 3 ngày liền".
+  Không chỉ ghi tên chỉ số, không viết dạng câu hỏi (PO 25/12/2026).
 - Dòng phụ dưới tiêu đề (`sub` của `ChartFrame`) nói đơn vị bằng chữ và kỳ ("Giấy chứng nhận mỗi ngày, 01/12 đến
   14/12/2026"); trục số cũng ghi đơn vị bằng chữ ("triệu đồng", "đơn", "phần trăm kỳ đã thu"); số kiểu Việt Nam (1.234;
   12,5%) trên nhãn và trục.
