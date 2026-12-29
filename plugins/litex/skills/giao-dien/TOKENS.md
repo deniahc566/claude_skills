@@ -1,8 +1,8 @@
 # LiteX nội bộ: token và thành phần
 
-Tóm tắt Design System "LiteX nội bộ" (bản gốc trên claude.ai, link trong `SKILL.md`), bản ngày 22/12/2026. Khác nhau thì
-theo bản gốc, rồi sửa file này. Tên token trong CSS là `--<tên>` (`--blue`, `--space-4`); lớp của thành phần có tiền tố
-`lx-` (`bundle.css`).
+Tóm tắt Design System "LiteX nội bộ" (bản gốc trên claude.ai, link trong `SKILL.md`), bản ngày 28/12/2026 (giá trị
+token và thành phần như bản 22/12/2026). Khác nhau thì theo bản gốc, rồi sửa file này. Tên token trong CSS là `--<tên>`
+(`--blue`, `--space-4`); lớp của thành phần có tiền tố `lx-` (`bundle.css`).
 
 ## Màu
 
@@ -26,7 +26,7 @@ theo lựa chọn của hệ điều hành.
 | `band`, `navy` | `#075bd4`, `#0b1e5b` | `#0b3f8f`, `#112347` | Dải thương hiệu, chân trang, dải cho đối tác; chữ phụ trên đó là `on-dark` `#d3ddf3` |
 | `green`, `green-soft` | `#0b7a44`, `#e2f5ea` | `#5ad796`, `#10291d` | Chỉ việc đã xong |
 | `amber`, `amber-soft` | `#8a5300`, `#fcf1d9` | `#f2bd5e`, `#2a2112` | Cần người xem nhưng chưa sai |
-| `orange`, `orange-soft` | `#c2410c`, `#fdede5` | `#ff9a63`, `#2b1a12` | Lỗi, việc khẩn, nút xóa và hủy. Không dùng đỏ |
+| `orange`, `orange-soft` | `#c2410c`, `#fdede5` | `#ff9a63`, `#2b1a12` | Lỗi, việc khẩn, nút xóa và hủy. Không dùng đỏ, trừ bốn mức cảnh báo (mục "Màu theo nghĩa") |
 | `focus` | = `blue` | = `blue` | Vòng focus 3px, cách 3px; trên `band`, `navy` dùng trắng |
 | `scrim` | `rgba(14,27,61,.45)` | | Lớp phủ sau `Dialog` |
 | `chart-1`…`chart-6`, `chart-other` | | | Chỉ cho biểu đồ: skill `bieu-do` |
@@ -42,7 +42,7 @@ theo lựa chọn của hệ điều hành.
 | Bộ | Màu | Ở đâu |
 |---|---|---|
 | Trạng thái (`Pill`, `Alert`, `Toast`, `Card`, `CountTile`, `Stats`) | `done` xanh lá = đã xong (đã cấp, đã khớp, đã chi trả; "Đã tạo", "Đã nhận" chưa phải xong); `attention` hổ phách = cần người xem, chưa sai; `error` cam = sai, thất bại; `info` xanh = đang chạy; `pending` = chưa bắt đầu; `neutral` = không cần để ý | Mọi app |
-| Mức cảnh báo cho Vận hành | `nghiep-vu.md` §4 (chép ở skill `van-ban`): đỏ đậm = xử lý ngay, đỏ nhạt = cần kiểm tra, vàng = theo dõi, xanh = chờ xác nhận | Email, tin Telegram, bảng Excel gửi Vận hành. Trên app Design System chưa có bốn mức này và không dùng đỏ: trang trong app cần đủ bốn mức thì hỏi người dùng, rồi đề xuất token cho Design System |
+| Bốn mức cảnh báo | `nghiep-vu.md` §4 (chép ở skill `van-ban`): đỏ đậm = xử lý ngay, đỏ nhạt = cần kiểm tra, vàng = theo dõi, xanh = chờ xác nhận | Email, tin Telegram, bảng Excel và mọi webapp: ngoại lệ duy nhất được dùng đỏ (PO 18/12/2026). Chỉ cho màn hiện đúng bốn mức này, trong ô màu có chữ, không tô xám; lỗi, quá hạn, thất bại, xóa vẫn là `error` cam. Design System chưa có token cho bốn mức: app cần dùng thì hỏi người dùng mã màu và đề xuất token trước, không tự chọn mã đỏ |
 | Dãy biểu đồ | `chart-1`…`chart-6`, `chart-other` | Biểu đồ (skill `bieu-do`) |
 
 Màu trạng thái luôn đi kèm chữ hoặc icon, không bao giờ là cách duy nhất nói trạng thái.
